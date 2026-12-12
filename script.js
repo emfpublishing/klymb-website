@@ -1,5 +1,7 @@
 gsap.registerPlugin(ScrollTrigger);
 
+const pRM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ============================================================
    PAGE LOAD — staggered hero entrance
    ============================================================ */
@@ -14,16 +16,18 @@ tl.from('.nav-inner',     { y: -30, opacity: 0, duration: 0.8, delay: 0.1 })
 /* ============================================================
    FLOATING ORBS
    ============================================================ */
-document.querySelectorAll('.hero-orb').forEach((orb, i) => {
-  gsap.to(orb, {
-    y: i % 2 === 0 ? -30 : 30,
-    x: i % 3 === 0 ? 20 : -20,
-    duration: 4 + i * 0.8,
-    repeat: -1, yoyo: true,
-    ease: 'sine.inOut',
-    delay: i * 0.5,
+if (!pRM) {
+  document.querySelectorAll('.hero-orb').forEach((orb, i) => {
+    gsap.to(orb, {
+      y: i % 2 === 0 ? -30 : 30,
+      x: i % 3 === 0 ? 20 : -20,
+      duration: 4 + i * 0.8,
+      repeat: -1, yoyo: true,
+      ease: 'sine.inOut',
+      delay: i * 0.5,
+    });
   });
-});
+}
 
 
 
@@ -164,6 +168,7 @@ document.querySelectorAll('[data-target]').forEach(el => {
   const prefix  = el.dataset.prefix || '';
   const suffix  = el.dataset.suffix || '';
   const isFloat = String(target).includes('.');
+  if (pRM) { el.textContent = prefix + (isFloat ? target.toFixed(1) : target) + suffix; return; }
   const obj     = { val: 0 };
 
   gsap.to(obj, {
@@ -191,18 +196,20 @@ gsap.to('.spotlight-card-bar-fill', {
 /* ============================================================
    PARALLAX — hero on scroll
    ============================================================ */
-gsap.to('.hero-headline', {
-  scrollTrigger: { trigger: '.hero', scrub: 1.5 },
-  y: 60, ease: 'none',
-});
-gsap.to('.hero-sub', {
-  scrollTrigger: { trigger: '.hero', scrub: 2 },
-  y: 40, ease: 'none',
-});
-gsap.to('.hero-tsp-badge', {
-  scrollTrigger: { trigger: '.hero', scrub: 2.5 },
-  y: 20, ease: 'none',
-});
+if (!pRM) {
+  gsap.to('.hero-headline', {
+    scrollTrigger: { trigger: '.hero', scrub: 1.5 },
+    y: 60, ease: 'none',
+  });
+  gsap.to('.hero-sub', {
+    scrollTrigger: { trigger: '.hero', scrub: 2 },
+    y: 40, ease: 'none',
+  });
+  gsap.to('.hero-tsp-badge', {
+    scrollTrigger: { trigger: '.hero', scrub: 2.5 },
+    y: 20, ease: 'none',
+  });
+}
 
 
 /* Recalculate scroll positions after all assets load */
