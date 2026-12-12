@@ -38,7 +38,11 @@
       </button>
     </div>
     <div class="nav-mobile" id="mobileMenu">
-      <a href="${p('#services')}">Services</a>
+      <span class="nav-mobile-label">Services</span>
+      <a href="/affiliate-management.html" class="nav-mobile-sub">Affiliate Management</a>
+      <a href="/tiktok-content.html" class="nav-mobile-sub">TikTok Content</a>
+      <a href="/shop-optimisation.html" class="nav-mobile-sub">Shop Optimisation</a>
+      <a href="/paid-media.html" class="nav-mobile-sub">Paid Media</a>
       <a href="${p('#how-it-works')}">How It Works</a>
       <a href="/results.html">Results</a>
       <a href="${p('#testimonials')}">Testimonials</a>
