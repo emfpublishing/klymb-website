@@ -73,6 +73,51 @@ gsap.from('.spotlight-right', {
   x: 50, opacity: 0, duration: 0.9, delay: 0.15, ease: 'power3.out',
 });
 
+/* ============================================================
+   NEW SECTIONS — qualify / timeline / engage / work cards
+   ============================================================ */
+ScrollTrigger.batch('.qualify-card', {
+  start: 'top 88%',
+  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' }),
+});
+
+ScrollTrigger.batch('.timeline-step', {
+  start: 'top 88%',
+  onEnter: batch => gsap.from(batch, { x: -32, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' }),
+});
+
+ScrollTrigger.batch('.engage-card', {
+  start: 'top 88%',
+  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' }),
+});
+
+ScrollTrigger.batch('.sw-card', {
+  start: 'top 88%',
+  onEnter: batch => gsap.from(batch, { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' }),
+});
+
+ScrollTrigger.batch('.pillar-card', {
+  start: 'top 88%',
+  onEnter: batch => gsap.from(batch, { y: 44, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out' }),
+});
+
+ScrollTrigger.batch('.faq-item', {
+  start: 'top 90%',
+  onEnter: batch => gsap.from(batch, { y: 20, opacity: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out' }),
+});
+
+/* ============================================================
+   FEATURED CASE STUDY ENTRANCE
+   ============================================================ */
+gsap.from('.featured-case-text', {
+  scrollTrigger: { trigger: '.featured-case-section', start: 'top 80%' },
+  x: -50, opacity: 0, duration: 0.9, ease: 'power3.out',
+});
+gsap.from('.featured-case-media', {
+  scrollTrigger: { trigger: '.featured-case-section', start: 'top 80%' },
+  x: 50, opacity: 0, duration: 0.9, delay: 0.15, ease: 'power3.out',
+});
+
 gsap.from('.cta-title', {
   scrollTrigger: { trigger: '.cta-section', start: 'top 80%' },
   y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
