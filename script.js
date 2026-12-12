@@ -112,6 +112,12 @@ ScrollTrigger.batch('.result-card', {
   once: true,
 });
 
+ScrollTrigger.batch('.related-card', {
+  start: 'top 90%',
+  onEnter: batch => gsap.from(batch, { y: 36, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }),
+  once: true,
+});
+
 /* ============================================================
    FEATURED CASE STUDY ENTRANCE
    ============================================================ */
@@ -192,7 +198,7 @@ gsap.to('.hero-tsp-badge', {
 /* ============================================================
    3D CARD TILT
    ============================================================ */
-document.querySelectorAll('.service-card, .case-card, .sw-card, .qualify-card, .engage-card, .pillar-card, .result-card').forEach(card => {
+document.querySelectorAll('.service-card, .case-card, .sw-card, .qualify-card, .engage-card, .pillar-card, .result-card, .related-card').forEach(card => {
   card.addEventListener('mousemove', e => {
     const r  = card.getBoundingClientRect();
     const dx = (e.clientX - r.left - r.width  / 2) / (r.width  / 2);
