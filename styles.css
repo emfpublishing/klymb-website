@@ -1638,6 +1638,7 @@ img { max-width: 100%; display: block; }
    ACTIVE NAV LINK
    ============================================================ */
 .nav-links a.active { color: var(--text); }
+.nav-dropdown-toggle.active { color: var(--accent) !important; }
 .nav-links a.active::after {
   content: '';
   display: block;

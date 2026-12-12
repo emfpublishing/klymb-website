@@ -112,6 +112,11 @@
     if (!href || href.startsWith('#') || href.startsWith('/#')) return;
     if (href === path || (href !== '/' && path.endsWith(href))) {
       a.classList.add('active');
+      const wrap = a.closest('.nav-dropdown-wrap');
+      if (wrap) {
+        const toggle = wrap.querySelector('.nav-dropdown-toggle');
+        if (toggle) toggle.classList.add('active');
+      }
     }
   });
 })();
