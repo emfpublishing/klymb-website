@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found | Tockit</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .notfound-page {
+      min-height: 100vh;
+      background: #070B14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: calc(var(--banner-h) + var(--nav-h) + 60px) 28px 80px;
+    }
+    .notfound-page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37,99,235,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .notfound-inner {
+      position: relative;
+      text-align: center;
+      max-width: 560px;
+    }
+    .notfound-num {
+      font-size: clamp(96px, 18vw, 180px);
+      font-weight: 800;
+      color: #2563EB;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      margin: 0 0 16px;
+      opacity: 0.9;
+    }
+    .notfound-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      color: #F8FAFC;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0 0 16px;
+    }
+    .notfound-sub {
+      font-size: 16px;
+      color: rgba(248,250,252,0.72);
+      line-height: 1.65;
+      margin: 0 0 40px;
+    }
+    .notfound-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .notfound-page .btn-ghost {
+      color: rgba(248,250,252,0.85);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset;
+    }
+    .notfound-page .btn-ghost:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.35) inset;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+  <div id="site-nav"></div>
+  <script src="nav.js"></script>
+
+  <main class="notfound-page">
+    <div class="notfound-inner">
+      <p class="notfound-num">404</p>
+      <h1 class="notfound-title">Nothing here.</h1>
+      <p class="notfound-sub">The page you're looking for has moved or doesn't exist. Head back to the homepage or book a free audit to get started.</p>
+      <div class="notfound-actions">
+        <a href="/" class="btn btn-ghost">← Back to Home</a>
+        <a href="/contact.html" class="btn btn-primary">Book a Free Audit &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
