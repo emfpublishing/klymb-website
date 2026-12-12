@@ -186,7 +186,7 @@ gsap.to('.hero-tsp-badge', {
 /* ============================================================
    3D CARD TILT
    ============================================================ */
-document.querySelectorAll('.service-card, .case-card').forEach(card => {
+document.querySelectorAll('.service-card, .case-card, .sw-card, .qualify-card, .engage-card, .pillar-card').forEach(card => {
   card.addEventListener('mousemove', e => {
     const r  = card.getBoundingClientRect();
     const dx = (e.clientX - r.left - r.width  / 2) / (r.width  / 2);
