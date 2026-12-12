@@ -104,4 +104,14 @@
       if (!dropdownWrap.contains(e.target)) dropdownWrap.classList.remove('open');
     });
   }
+
+  // ── Active nav link ──────────────────────────────
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const href = (a.getAttribute('href') || '').replace(/\/+$/, '');
+    if (!href || href.startsWith('#') || href.startsWith('/#')) return;
+    if (href === path || (href !== '/' && path.endsWith(href))) {
+      a.classList.add('active');
+    }
+  });
 })();

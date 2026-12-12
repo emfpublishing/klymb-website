@@ -1741,6 +1741,10 @@ img { max-width: 100%; display: block; }
   .phones-track .phone-wrap { flex: 0 0 80%; }
 }
 
+/* Proof strip dividers */
+.proof-strip-div { width: 1px; height: 40px; background: rgba(255,255,255,0.1); flex-shrink: 0; }
+@media (max-width: 600px) { .proof-strip-div { display: none; } }
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
