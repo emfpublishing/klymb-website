@@ -376,14 +376,14 @@ img { max-width: 100%; display: block; }
 .hero-orb--1 { background: radial-gradient(circle, rgba(37,99,235,0.28) 0%, transparent 70%); }
 .hero-orb--2 { background: radial-gradient(circle, rgba(14,165,233,0.14) 0%, transparent 70%); }
 .hero-orb--3 { background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%); }
-.hero-headline { color: #F8FAFC; }
-.hero-sub { color: rgba(248,250,252,0.88); }
-.hero-badge { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.12); color: rgba(248,250,252,0.72); }
-.hero-stats { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px 32px; }
-.stat-number { color: #F8FAFC; }
-.stat-label { color: rgba(248,250,252,0.78); }
-.stat-divider { background: rgba(255,255,255,0.1); }
-.brands-label { color: rgba(248,250,252,0.65); }
+.hero .hero-headline { color: #F8FAFC; }
+.hero .hero-sub { color: rgba(248,250,252,0.92); }
+.hero .hero-badge { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.12); color: rgba(248,250,252,0.85); }
+.hero .hero-stats { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px 32px; }
+.hero .stat-number { color: #F8FAFC; }
+.hero .stat-label { color: rgba(248,250,252,0.88); }
+.hero .stat-divider { background: rgba(255,255,255,0.1); }
+.hero .brands-label { color: rgba(248,250,252,0.80); }
 .hero .btn-ghost { color: rgba(248,250,252,0.8); box-shadow: 0 0 0 1px rgba(255,255,255,0.18) inset; }
 .hero .btn-ghost:hover { color: #fff; background: rgba(255,255,255,0.08); box-shadow: 0 0 0 1px rgba(255,255,255,0.3) inset; }
 /* TSP badge */
