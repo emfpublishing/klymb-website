@@ -5,7 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
    ============================================================ */
 const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 tl.from('.nav-inner',     { y: -30, opacity: 0, duration: 0.8, delay: 0.1 })
-  .from('.hero-badge',    { y: 20, opacity: 0, duration: 0.6 }, '-=0.4')
+  .from('.hero-tsp-badge',    { y: 20, opacity: 0, duration: 0.6 }, '-=0.4')
   .from('.hero-headline', { y: 40, opacity: 0, duration: 0.8 }, '-=0.4')
   .from('.hero-sub',      { y: 30, opacity: 0, duration: 0.7 }, '-=0.5')
   .from('.hero-actions',  { y: 24, opacity: 0, duration: 0.6 }, '-=0.45')
@@ -178,7 +178,7 @@ gsap.to('.hero-sub', {
   scrollTrigger: { trigger: '.hero', scrub: 2 },
   y: 40, ease: 'none',
 });
-gsap.to('.hero-badge', {
+gsap.to('.hero-tsp-badge', {
   scrollTrigger: { trigger: '.hero', scrub: 2.5 },
   y: 20, ease: 'none',
 });
