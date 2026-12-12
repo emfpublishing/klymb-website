@@ -1087,7 +1087,7 @@ img { max-width: 100%; display: block; }
 .brand-placeholder { display: none; }
 .featured-case-section {
   padding: 100px 0;
-  background: #ee78a3;
+  background: #0F172A;
   border: none;
 }
 .featured-case-inner {
@@ -1156,7 +1156,7 @@ img { max-width: 100%; display: block; }
 .featured-case-cta {
   align-self: start;
   background: #FFFFFF;
-  color: #ee78a3;
+  color: #2563EB;
   border: none;
   padding: 14px 28px;
   border-radius: 100px;
@@ -1274,7 +1274,7 @@ img { max-width: 100%; display: block; }
   margin-top: 8px;
   padding: 14px 28px;
   background: #fff;
-  color: #ee78a3;
+  color: #2563EB;
   border-radius: 100px;
   font-size: 14px;
   font-weight: 600;
