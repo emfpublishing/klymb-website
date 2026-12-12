@@ -205,7 +205,7 @@ img { max-width: 100%; display: block; }
 /* ── NAV ──────────────────────────────────────────── */
 .nav {
   position: fixed;
-  top: calc(var(--banner-h) + 16px);
+  top: var(--banner-h);
   left: 0;
   right: 0;
   z-index: 1000;
@@ -214,13 +214,17 @@ img { max-width: 100%; display: block; }
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  background: #ffffff;
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-radius: 0;
   box-shadow: none;
-  transition: box-shadow var(--transition);
+  border: none;
+  transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 .nav.scrolled {
-  box-shadow: none;
+  background: rgba(255,255,255,0.96);
+  box-shadow: 0 2px 24px rgba(0,0,0,0.07);
 }
 .nav-inner {
   display: flex;
@@ -231,7 +235,7 @@ img { max-width: 100%; display: block; }
   width: 100%;
 }
 .nav-logo { display: flex; align-items: center; flex-shrink: 0; }
-.nav-logo-img { height: 80px; width: auto; }
+.nav-logo-img { height: 44px; width: auto; }
 .nav-links {
   display: flex;
   align-items: center;
@@ -326,7 +330,7 @@ img { max-width: 100%; display: block; }
   padding: 16px 32px 24px;
 }
 @media (max-width: 900px) {
-  :root { --nav-h: 72px; }
+  :root { --nav-h: 64px; }
   .nav {
     top: var(--banner-h);
     left: 0;
@@ -335,9 +339,8 @@ img { max-width: 100%; display: block; }
     width: 100%;
     max-width: none;
     border-radius: 0;
-    box-shadow: none !important;
+    box-shadow: none;
     border: none;
-    border-bottom: 1px solid var(--border);
     height: var(--nav-h);
   }
   .nav-inner { padding: 0 20px; }
@@ -1660,11 +1663,12 @@ img { max-width: 100%; display: block; }
   .nav-links, .nav-cta, .nav-cta-pill { display: none; }
   .nav-hamburger { display: flex; }
   .nav {
-    left: 12px;
-    right: 12px;
+    left: 0;
+    right: 0;
     height: auto;
     min-height: 60px;
-    border-radius: 12px;
+    border-radius: 0;
+    border: none;
   }
 
   .section { padding: 72px 0; }
