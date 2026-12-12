@@ -407,7 +407,7 @@ img { max-width: 100%; display: block; }
 .qualify-card--featured { background: #0F172A; border-color: #2563EB; }
 .qualify-card--featured .qualify-num { color: #93C5FD; }
 .qualify-card--featured h3 { color: #F8FAFC; }
-.qualify-card--featured p { color: rgba(248,250,252,0.6); }
+.qualify-card--featured p { color: rgba(248,250,252,0.82); }
 .qualify-card--featured a { color: #60A5FA; }
 .qualify-num { font-size: 48px; font-weight: 800; color: var(--accent); letter-spacing: -0.04em; line-height: 1; opacity: 0.3; }
 .qualify-card h3 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin: 0; }
@@ -434,7 +434,7 @@ img { max-width: 100%; display: block; }
 .engage-card--featured { background: #0F172A; border-color: #2563EB; }
 .engage-card--featured .engage-num { color: #93C5FD; }
 .engage-card--featured h3 { color: #F8FAFC; }
-.engage-card--featured p { color: rgba(248,250,252,0.6); }
+.engage-card--featured p { color: rgba(248,250,252,0.82); }
 .engage-num { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
 .engage-card h3 { font-size: 26px; font-weight: 800; color: var(--text); letter-spacing: -0.03em; margin: 0; }
 .engage-card p { font-size: 15px; color: var(--text-2); line-height: 1.7; margin: 0; flex: 1; }
@@ -2050,7 +2050,7 @@ img { max-width: 100%; display: block; }
 }
 .testimonial-card--featured .testimonial-quote { color: rgba(255,255,255,0.9); }
 .testimonial-card--featured .testimonial-name { color: #fff; }
-.testimonial-card--featured .testimonial-role { color: rgba(255,255,255,0.55); }
+.testimonial-card--featured .testimonial-role { color: rgba(255,255,255,0.72); }
 .testimonial-card--featured .testimonial-stars { color: #F59E0B; }
 .testimonial-card--featured .testimonial-avatar { background: rgba(255,255,255,0.15); color: #fff; }
 
