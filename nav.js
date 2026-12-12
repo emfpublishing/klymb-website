@@ -5,7 +5,7 @@
 
   const navHTML = `
   <div class="announce-banner" id="announceBanner">
-    <a href="/contact.html" class="announce-link">BOOK A FREE AUDIT WITH TOCKIT TODAY &rarr;</a>
+    <a href="/contact.html" class="announce-link">OFFICIAL TIKTOK SHOP PARTNER &mdash; BOOK YOUR FREE AUDIT TODAY &rarr;</a>
     <button class="announce-close" id="announceBannerClose" aria-label="Dismiss banner">&times;</button>
   </div>
   <nav class="nav" id="nav">
