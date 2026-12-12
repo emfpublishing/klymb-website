@@ -32,44 +32,47 @@ document.querySelectorAll('.hero-orb').forEach((orb, i) => {
    ============================================================ */
 gsap.utils.toArray('.section-tag').forEach(el => {
   gsap.from(el, {
-    scrollTrigger: { trigger: el, start: 'top 90%' },
+    scrollTrigger: { trigger: el, start: 'top 90%' , once: true },
     y: 20, opacity: 0, duration: 0.5, ease: 'power2.out',
   });
 });
 gsap.utils.toArray('.section-title').forEach(el => {
   gsap.from(el, {
-    scrollTrigger: { trigger: el, start: 'top 88%' },
+    scrollTrigger: { trigger: el, start: 'top 88%' , once: true },
     y: 36, opacity: 0, duration: 0.7, delay: 0.1, ease: 'power3.out',
   });
 });
 gsap.utils.toArray('.section-sub').forEach(el => {
   gsap.from(el, {
-    scrollTrigger: { trigger: el, start: 'top 88%' },
+    scrollTrigger: { trigger: el, start: 'top 88%' , once: true },
     y: 24, opacity: 0, duration: 0.6, delay: 0.2, ease: 'power2.out',
   });
 });
 
 ScrollTrigger.batch('.service-card', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { y: 60, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { y: 60, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
 });
 
 ScrollTrigger.batch('.case-card', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' , overwrite: true }),
 });
 
 ScrollTrigger.batch('.process-step', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { y: 40, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { y: 40, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
 });
 
 gsap.from('.spotlight-left', {
-  scrollTrigger: { trigger: '.spotlight-inner', start: 'top 80%' },
+  scrollTrigger: { trigger: '.spotlight-inner', start: 'top 80%' , once: true },
   x: -50, opacity: 0, duration: 0.9, ease: 'power3.out',
 });
 gsap.from('.spotlight-right', {
-  scrollTrigger: { trigger: '.spotlight-inner', start: 'top 80%' },
+  scrollTrigger: { trigger: '.spotlight-inner', start: 'top 80%' , once: true },
   x: 50, opacity: 0, duration: 0.9, delay: 0.15, ease: 'power3.out',
 });
 
@@ -78,43 +81,49 @@ gsap.from('.spotlight-right', {
    ============================================================ */
 ScrollTrigger.batch('.qualify-card', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' , overwrite: true }),
 });
 
 ScrollTrigger.batch('.timeline-step', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { x: -32, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { x: -32, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
 });
 
 ScrollTrigger.batch('.engage-card', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' , overwrite: true }),
 });
 
 ScrollTrigger.batch('.sw-card', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' , overwrite: true }),
 });
 
 ScrollTrigger.batch('.pillar-card', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { y: 44, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { y: 44, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out' , overwrite: true }),
 });
 
 ScrollTrigger.batch('.faq-item', {
   start: 'top 90%',
-  onEnter: batch => gsap.from(batch, { y: 20, opacity: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { y: 20, opacity: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out' , overwrite: true }),
 });
 
 ScrollTrigger.batch('.result-card', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { y: 44, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' }),
+  onEnter: batch => gsap.from(batch, { y: 44, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
   once: true,
 });
 
 ScrollTrigger.batch('.related-card', {
   start: 'top 90%',
-  onEnter: batch => gsap.from(batch, { y: 36, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }),
+  onEnter: batch => gsap.from(batch, { y: 36, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
   once: true,
 });
 
@@ -122,28 +131,28 @@ ScrollTrigger.batch('.related-card', {
    FEATURED CASE STUDY ENTRANCE
    ============================================================ */
 gsap.from('.featured-case-text', {
-  scrollTrigger: { trigger: '.featured-case-section', start: 'top 80%' },
+  scrollTrigger: { trigger: '.featured-case-section', start: 'top 80%' , once: true },
   x: -50, opacity: 0, duration: 0.9, ease: 'power3.out',
 });
 gsap.from('.featured-case-media', {
-  scrollTrigger: { trigger: '.featured-case-section', start: 'top 80%' },
+  scrollTrigger: { trigger: '.featured-case-section', start: 'top 80%' , once: true },
   x: 50, opacity: 0, duration: 0.9, delay: 0.15, ease: 'power3.out',
 });
 
 gsap.from('.cta-title', {
-  scrollTrigger: { trigger: '.cta-section', start: 'top 80%' },
+  scrollTrigger: { trigger: '.cta-section', start: 'top 80%' , once: true },
   y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
 });
 gsap.from('.cta-sub', {
-  scrollTrigger: { trigger: '.cta-section', start: 'top 80%' },
+  scrollTrigger: { trigger: '.cta-section', start: 'top 80%' , once: true },
   y: 30, opacity: 0, duration: 0.7, delay: 0.15, ease: 'power2.out',
 });
 gsap.from('.cta-actions', {
-  scrollTrigger: { trigger: '.cta-section', start: 'top 80%' },
+  scrollTrigger: { trigger: '.cta-section', start: 'top 80%' , once: true },
   y: 24, opacity: 0, duration: 0.6, delay: 0.28, ease: 'power2.out',
 });
 gsap.from('.cta-trust', {
-  scrollTrigger: { trigger: '.cta-section', start: 'top 80%' },
+  scrollTrigger: { trigger: '.cta-section', start: 'top 80%' , once: true },
   y: 16, opacity: 0, duration: 0.5, delay: 0.4, ease: 'power2.out',
 });
 
@@ -172,7 +181,7 @@ document.querySelectorAll('[data-target]').forEach(el => {
    SPOTLIGHT BAR
    ============================================================ */
 gsap.to('.spotlight-card-bar-fill', {
-  scrollTrigger: { trigger: '.spotlight-card', start: 'top 80%' },
+  scrollTrigger: { trigger: '.spotlight-card', start: 'top 80%' , once: true },
   width: '92%',
   duration: 1.6,
   delay: 0.4,
@@ -195,6 +204,9 @@ gsap.to('.hero-tsp-badge', {
   y: 20, ease: 'none',
 });
 
+
+/* Recalculate scroll positions after all assets load */
+window.addEventListener('load', () => ScrollTrigger.refresh());
 /* ============================================================
    3D CARD TILT
    ============================================================ */
@@ -355,11 +367,11 @@ if (scrollTopBtn) {
    ABOUT SECTION ANIMATIONS
    ============================================================ */
 gsap.from('.about-left', {
-  scrollTrigger: { trigger: '.about-section', start: 'top 80%' },
+  scrollTrigger: { trigger: '.about-section', start: 'top 80%' , once: true },
   x: -40, opacity: 0, duration: 0.8, ease: 'power3.out'
 });
 gsap.from('.about-card', {
-  scrollTrigger: { trigger: '.about-section', start: 'top 80%' },
+  scrollTrigger: { trigger: '.about-section', start: 'top 80%' , once: true },
   x: 40, opacity: 0, duration: 0.8, ease: 'power3.out'
 });
 
@@ -410,11 +422,12 @@ if (cookieNotice) {
    CREATOR SECTION ANIMATIONS
    ============================================================ */
 gsap.from('.creator-left', {
-  scrollTrigger: { trigger: '.creator-section', start: 'top 80%' },
+  scrollTrigger: { trigger: '.creator-section', start: 'top 80%' , once: true },
   x: -40, opacity: 0, duration: 0.8, ease: 'power3.out'
 });
 ScrollTrigger.batch('.creator-stat-card', {
-  onEnter: batch => gsap.from(batch, { y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' }),
+  once: true,
+  onEnter: batch => gsap.from(batch, { y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' , overwrite: true }),
 });
 
 /* ============================================================
