@@ -30,6 +30,7 @@
         <li><a href="${p('#how-it-works')}">How It Works</a></li>
         <li><a href="${p('#work')}">Results</a></li>
         <li><a href="${p('#testimonials')}">Testimonials</a></li>
+        <li><a href="${p('#faq')}">FAQ</a></li>
       </ul>
       <a href="/contact.html" class="btn nav-cta-pill">Book a Free Audit</a>
       <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
@@ -41,6 +42,7 @@
       <a href="${p('#how-it-works')}">How It Works</a>
       <a href="${p('#work')}">Results</a>
       <a href="${p('#testimonials')}">Testimonials</a>
+      <a href="${p('#faq')}">FAQ</a>
       <a href="/contact.html" class="btn btn-primary">Book a Free Audit</a>
     </div>
   </nav>`;
