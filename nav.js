@@ -25,6 +25,7 @@
             <li><a href="/tiktok-content.html">TikTok Content</a></li>
             <li><a href="/shop-optimisation.html">Shop Optimisation</a></li>
             <li><a href="/paid-media.html">Paid Media</a></li>
+            <li><a href="/live-management.html">Live Management</a></li>
           </ul>
         </li>
         <li><a href="${p('#how-it-works')}">How It Works</a></li>
@@ -43,6 +44,7 @@
       <a href="/tiktok-content.html" class="nav-mobile-sub">TikTok Content</a>
       <a href="/shop-optimisation.html" class="nav-mobile-sub">Shop Optimisation</a>
       <a href="/paid-media.html" class="nav-mobile-sub">Paid Media</a>
+      <a href="/live-management.html" class="nav-mobile-sub">Live Management</a>
       <a href="${p('#how-it-works')}">How It Works</a>
       <a href="/results.html">Results</a>
       <a href="${p('#testimonials')}">Testimonials</a>
