@@ -37,19 +37,19 @@ if (!pRM) {
 gsap.utils.toArray('.section-tag').forEach(el => {
   gsap.from(el, {
     scrollTrigger: { trigger: el, start: 'top 90%' , once: true },
-    y: 20, opacity: 0, duration: 0.5, ease: 'power2.out',
+    y: 20, opacity: 0, duration: 0.5, ease: 'power2.out', immediateRender: false,
   });
 });
 gsap.utils.toArray('.section-title').forEach(el => {
   gsap.from(el, {
     scrollTrigger: { trigger: el, start: 'top 88%' , once: true },
-    y: 36, opacity: 0, duration: 0.7, delay: 0.1, ease: 'power3.out',
+    y: 36, opacity: 0, duration: 0.7, delay: 0.1, ease: 'power3.out', immediateRender: false,
   });
 });
 gsap.utils.toArray('.section-sub').forEach(el => {
   gsap.from(el, {
     scrollTrigger: { trigger: el, start: 'top 88%' , once: true },
-    y: 24, opacity: 0, duration: 0.6, delay: 0.2, ease: 'power2.out',
+    y: 24, opacity: 0, duration: 0.6, delay: 0.2, ease: 'power2.out', immediateRender: false,
   });
 });
 
@@ -73,11 +73,11 @@ ScrollTrigger.batch('.process-step', {
 
 gsap.from('.spotlight-left', {
   scrollTrigger: { trigger: '.spotlight-inner', start: 'top 80%' , once: true },
-  x: -50, opacity: 0, duration: 0.9, ease: 'power3.out',
+  x: -50, opacity: 0, duration: 0.9, ease: 'power3.out', immediateRender: false,
 });
 gsap.from('.spotlight-right', {
   scrollTrigger: { trigger: '.spotlight-inner', start: 'top 80%' , once: true },
-  x: 50, opacity: 0, duration: 0.9, delay: 0.15, ease: 'power3.out',
+  x: 50, opacity: 0, duration: 0.9, delay: 0.15, ease: 'power3.out', immediateRender: false,
 });
 
 /* ============================================================
@@ -136,28 +136,28 @@ ScrollTrigger.batch('.related-card', {
    ============================================================ */
 gsap.from('.featured-case-text', {
   scrollTrigger: { trigger: '.featured-case-section', start: 'top 80%' , once: true },
-  x: -50, opacity: 0, duration: 0.9, ease: 'power3.out',
+  x: -50, opacity: 0, duration: 0.9, ease: 'power3.out', immediateRender: false,
 });
 gsap.from('.featured-case-media', {
   scrollTrigger: { trigger: '.featured-case-section', start: 'top 80%' , once: true },
-  x: 50, opacity: 0, duration: 0.9, delay: 0.15, ease: 'power3.out',
+  x: 50, opacity: 0, duration: 0.9, delay: 0.15, ease: 'power3.out', immediateRender: false,
 });
 
 gsap.from('.cta-title', {
   scrollTrigger: { trigger: '.cta-section', start: 'top 80%' , once: true },
-  y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
+  y: 40, opacity: 0, duration: 0.8, ease: 'power3.out', immediateRender: false,
 });
 gsap.from('.cta-sub', {
   scrollTrigger: { trigger: '.cta-section', start: 'top 80%' , once: true },
-  y: 30, opacity: 0, duration: 0.7, delay: 0.15, ease: 'power2.out',
+  y: 30, opacity: 0, duration: 0.7, delay: 0.15, ease: 'power2.out', immediateRender: false,
 });
 gsap.from('.cta-actions', {
   scrollTrigger: { trigger: '.cta-section', start: 'top 80%' , once: true },
-  y: 24, opacity: 0, duration: 0.6, delay: 0.28, ease: 'power2.out',
+  y: 24, opacity: 0, duration: 0.6, delay: 0.28, ease: 'power2.out', immediateRender: false,
 });
 gsap.from('.cta-trust', {
   scrollTrigger: { trigger: '.cta-section', start: 'top 80%' , once: true },
-  y: 16, opacity: 0, duration: 0.5, delay: 0.4, ease: 'power2.out',
+  y: 16, opacity: 0, duration: 0.5, delay: 0.4, ease: 'power2.out', immediateRender: false,
 });
 
 /* ============================================================
@@ -375,11 +375,11 @@ if (scrollTopBtn) {
    ============================================================ */
 gsap.from('.about-left', {
   scrollTrigger: { trigger: '.about-section', start: 'top 80%' , once: true },
-  x: -40, opacity: 0, duration: 0.8, ease: 'power3.out'
+  x: -40, opacity: 0, duration: 0.8, ease: 'power3.out', immediateRender: false,
 });
 gsap.from('.about-card', {
   scrollTrigger: { trigger: '.about-section', start: 'top 80%' , once: true },
-  x: 40, opacity: 0, duration: 0.8, ease: 'power3.out'
+  x: 40, opacity: 0, duration: 0.8, ease: 'power3.out', immediateRender: false,
 });
 
 /* ============================================================
@@ -430,7 +430,7 @@ if (cookieNotice) {
    ============================================================ */
 gsap.from('.creator-left', {
   scrollTrigger: { trigger: '.creator-section', start: 'top 80%' , once: true },
-  x: -40, opacity: 0, duration: 0.8, ease: 'power3.out'
+  x: -40, opacity: 0, duration: 0.8, ease: 'power3.out', immediateRender: false,
 });
 ScrollTrigger.batch('.creator-stat-card', {
   once: true,
