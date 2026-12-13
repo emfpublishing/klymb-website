@@ -86,7 +86,7 @@ gsap.from('.spotlight-right', {
 ScrollTrigger.batch('.qualify-card', {
   start: 'top 88%',
   once: true,
-  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out', overwrite: true, immediateRender: false }),
 });
 
 ScrollTrigger.batch('.timeline-step', {
