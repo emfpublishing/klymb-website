@@ -56,19 +56,19 @@ gsap.utils.toArray('.section-sub').forEach(el => {
 ScrollTrigger.batch('.service-card', {
   start: 'top 88%',
   once: true,
-  onEnter: batch => gsap.from(batch, { y: 60, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 60, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', overwrite: true, immediateRender: false }),
 });
 
 ScrollTrigger.batch('.case-card', {
   start: 'top 88%',
   once: true,
-  onEnter: batch => gsap.from(batch, { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out', overwrite: true, immediateRender: false }),
 });
 
 ScrollTrigger.batch('.process-step', {
   start: 'top 88%',
   once: true,
-  onEnter: batch => gsap.from(batch, { y: 40, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 40, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out', overwrite: true, immediateRender: false }),
 });
 
 gsap.from('.spotlight-left', {
@@ -92,42 +92,42 @@ ScrollTrigger.batch('.qualify-card', {
 ScrollTrigger.batch('.timeline-step', {
   start: 'top 88%',
   once: true,
-  onEnter: batch => gsap.from(batch, { x: -32, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { x: -32, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out', overwrite: true, immediateRender: false }),
 });
 
 ScrollTrigger.batch('.engage-card', {
   start: 'top 88%',
   once: true,
-  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 56, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out', overwrite: true, immediateRender: false }),
 });
 
 ScrollTrigger.batch('.sw-card', {
   start: 'top 88%',
   once: true,
-  onEnter: batch => gsap.from(batch, { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 50, opacity: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out', overwrite: true, immediateRender: false }),
 });
 
 ScrollTrigger.batch('.pillar-card', {
   start: 'top 88%',
   once: true,
-  onEnter: batch => gsap.from(batch, { y: 44, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 44, opacity: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out', overwrite: true, immediateRender: false }),
 });
 
 ScrollTrigger.batch('.faq-item', {
   start: 'top 90%',
   once: true,
-  onEnter: batch => gsap.from(batch, { y: 20, opacity: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 20, opacity: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out', overwrite: true, immediateRender: false }),
 });
 
 ScrollTrigger.batch('.result-card', {
   start: 'top 88%',
-  onEnter: batch => gsap.from(batch, { y: 44, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 44, opacity: 0, duration: 0.65, stagger: 0.1, ease: 'power3.out', overwrite: true, immediateRender: false }),
   once: true,
 });
 
 ScrollTrigger.batch('.related-card', {
   start: 'top 90%',
-  onEnter: batch => gsap.from(batch, { y: 36, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 36, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out', overwrite: true, immediateRender: false }),
   once: true,
 });
 
@@ -434,7 +434,7 @@ gsap.from('.creator-left', {
 });
 ScrollTrigger.batch('.creator-stat-card', {
   once: true,
-  onEnter: batch => gsap.from(batch, { y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out' , overwrite: true }),
+  onEnter: batch => gsap.from(batch, { y: 30, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out', overwrite: true, immediateRender: false }),
 });
 
 /* ============================================================
