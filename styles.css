@@ -1733,6 +1733,11 @@ img { max-width: 100%; display: block; }
   .action-title { margin-bottom: 40px; }
 }
 
+@media (max-width: 768px) {
+  .announce-banner { display: none !important; }
+  :root { --banner-h: 0px; }
+}
+
 @media (max-width: 480px) {
   .section-title { font-size: clamp(26px, 7vw, 36px); }
   .section-sub { font-size: 15px; }
