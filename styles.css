@@ -1694,6 +1694,7 @@ img { max-width: 100%; display: block; }
   .stat { padding: 0; }
   .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; margin-bottom: 48px; }
   .hero-actions .btn { width: 100%; justify-content: center; }
+  .hero-headline { margin-bottom: 44px; line-height: 1.08; }
   .hero-sub {
   will-change: transform; max-width: 100%; }
 
@@ -1733,6 +1734,7 @@ img { max-width: 100%; display: block; }
 @media (max-width: 480px) {
   .hero { padding: calc(var(--banner-h) + var(--nav-h) + 16px) 16px 48px; }
   .hero-badge { font-size: 12px; }
+  .hero-headline { font-size: 40px; margin-bottom: 44px; }
   .hero-sub {
   will-change: transform; font-size: 16px; }
   .hero-stats { padding: 20px 16px; }

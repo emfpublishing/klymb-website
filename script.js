@@ -197,14 +197,16 @@ gsap.to('.spotlight-card-bar-fill', {
    PARALLAX — hero on scroll
    ============================================================ */
 if (!pRM) {
-  gsap.to('.hero-headline', {
-    scrollTrigger: { trigger: '.hero', scrub: 1.5 },
-    y: 60, ease: 'none',
-  });
-  gsap.to('.hero-sub', {
-    scrollTrigger: { trigger: '.hero', scrub: 2 },
-    y: 40, ease: 'none',
-  });
+  if (window.innerWidth > 768) {
+    gsap.to('.hero-headline', {
+      scrollTrigger: { trigger: '.hero', scrub: 1.5 },
+      y: 60, ease: 'none',
+    });
+    gsap.to('.hero-sub', {
+      scrollTrigger: { trigger: '.hero', scrub: 2 },
+      y: 40, ease: 'none',
+    });
+  }
   gsap.to('.hero-tsp-badge', {
     scrollTrigger: { trigger: '.hero', scrub: 2.5 },
     y: 20, ease: 'none',
