@@ -188,6 +188,9 @@ img { max-width: 100%; display: block; }
   text-transform: uppercase;
 }
 .announce-link:hover { opacity: 0.85; }
+@media (max-width: 480px) {
+  .announce-link { font-size: 10px; letter-spacing: 0.04em; }
+}
 .announce-close {
   position: absolute;
   right: 16px;
@@ -1692,11 +1695,10 @@ img { max-width: 100%; display: block; }
   }
   .stat-divider { display: none; }
   .stat { padding: 0; }
-  .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; margin-bottom: 48px; }
+  .hero-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: min(400px, 100%); margin-bottom: 48px; }
   .hero-actions .btn { width: 100%; justify-content: center; }
   .hero-headline { margin-bottom: 44px; line-height: 1.08; }
-  .hero-sub {
-  will-change: transform; max-width: 100%; }
+  .hero-sub { max-width: 100%; }
 
   .why-section, .process-section, .action-section, .work-section, .about-section, .faq-section { padding: 72px 0; }
   .featured-case-section { padding: 72px 0; }
@@ -1716,7 +1718,7 @@ img { max-width: 100%; display: block; }
   .founder-inner { grid-template-columns: 1fr; gap: 40px; }
 
   .cta-section { padding: 80px 0; }
-  .cta-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; }
+  .cta-actions { flex-direction: column; align-items: stretch; width: 100%; max-width: min(400px, 100%); }
   .cta-actions .btn { width: 100%; justify-content: center; }
   .cta-trust { flex-direction: column; align-items: center; gap: 8px; }
 
@@ -1732,11 +1734,12 @@ img { max-width: 100%; display: block; }
 }
 
 @media (max-width: 480px) {
+  .section-title { font-size: clamp(26px, 7vw, 36px); }
+  .section-sub { font-size: 15px; }
   .hero { padding: calc(var(--banner-h) + var(--nav-h) + 16px) 16px 48px; }
   .hero-badge { font-size: 12px; }
   .hero-headline { font-size: 40px; margin-bottom: 44px; }
-  .hero-sub {
-  will-change: transform; font-size: 16px; }
+  .hero-sub { font-size: 16px; }
   .hero-stats { padding: 20px 16px; }
   .nav-inner { padding: 0 16px; }
   .container { padding: 0 20px; }
