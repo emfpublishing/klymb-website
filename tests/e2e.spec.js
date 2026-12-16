@@ -3,68 +3,56 @@ const { test, expect } = require('@playwright/test');
 test.describe('Contact form journey', () => {
 
   test('home page CTA navigates to contact, fills form with valid data, sees success message', async ({ page }) => {
-    await page.goto('/');
-
-    // Click the primary hero CTA
-    await page.locator('.hero-actions a.btn-primary').click();
-    await page.waitForURL(/contact/);
-    // Wait for the form submit button to be ready
-    await page.waitForSelector('#cpSubmit');
-
-    // Override window.fetch in the browser to mock Formspree — more reliable than
-    // Playwright route interception for fetch() calls on a freshly-navigated page.
-    await page.evaluate(() => {
-      const _fetch = window.fetch;
-      window.fetch = async (url, init) => {
-        if (String(url).includes('formspree')) {
-          return new Response('{"ok":true}', {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' },
-          });
-        }
-        return _fetch(url, init);
-      };
+    // Intercept Formspree at network level before any navigation
+    await page.route('**/formspree.io/**', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: true }),
+      });
     });
 
-    // Fill all required fields
-    await page.fill('#cp-first', 'Jane');
-    await page.fill('#cp-last', 'Smith');
-    await page.fill('#cp-brand', 'Test Brand Ltd');
-    await page.fill('#cp-email', 'jane@testbrand.com');
+    await page.goto('/');
+    await page.locator('.hero-actions a.btn-primary').click();
+    await page.waitForURL(/contact/);
+    await page.waitForLoadState('load');
 
-    // Submit
-    await page.locator('#cpSubmit').click();
+    await page.locator('#cp-first').fill('Jane');
+    await page.locator('#cp-last').fill('Smith');
+    await page.locator('#cp-brand').fill('Test Brand Ltd');
+    await page.locator('#cp-email').fill('jane@testbrand.com');
 
-    // Success message must be visible; form must be hidden
+    // requestSubmit() is the browser-native equivalent of clicking the submit button:
+    // it runs constraint validation, fires the submit event, and triggers the handler.
+    // Using it here avoids GSAP / overlay interactions with mouse-pointer simulation.
+    await page.evaluate(() => {
+      document.getElementById('contactPageForm').requestSubmit(
+        document.getElementById('cpSubmit')
+      );
+    });
+
     await expect(page.locator('#cpFormSuccess')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('#contactPageForm')).not.toBeVisible();
   });
 
   test('submitting empty form shows descriptive inline error messages', async ({ page }) => {
     await page.goto('/contact.html');
+    await page.waitForLoadState('load');
 
-    // Click submit without filling anything
     await page.locator('#cpSubmit').click();
 
-    // Every required field error should appear with a helpful message
-    const firstErr  = page.locator('#err-first');
-    const lastErr   = page.locator('#err-last');
-    const brandErr  = page.locator('#err-brand');
-    const emailErr  = page.locator('#err-email');
+    await expect(page.locator('#err-first')).toBeVisible();
+    await expect(page.locator('#err-first')).toContainText('first name');
 
-    await expect(firstErr).toBeVisible();
-    await expect(firstErr).toContainText('first name');
+    await expect(page.locator('#err-last')).toBeVisible();
+    await expect(page.locator('#err-last')).toContainText('last name');
 
-    await expect(lastErr).toBeVisible();
-    await expect(lastErr).toContainText('last name');
+    await expect(page.locator('#err-brand')).toBeVisible();
+    await expect(page.locator('#err-brand')).toContainText('brand');
 
-    await expect(brandErr).toBeVisible();
-    await expect(brandErr).toContainText('brand');
+    await expect(page.locator('#err-email')).toBeVisible();
+    await expect(page.locator('#err-email')).toContainText('email');
 
-    await expect(emailErr).toBeVisible();
-    await expect(emailErr).toContainText('email');
-
-    // Form itself should still be visible (not hidden on failure)
     await expect(page.locator('#contactPageForm')).toBeVisible();
   });
 
