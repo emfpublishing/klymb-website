@@ -155,6 +155,8 @@
       text-align: center;
       font-weight: 500;
     }
+    .cform-error { display: none; color: #dc2626; font-size: 12px; font-weight: 500; margin-top: 2px; }
+    .cform-failure { display: none; background: rgba(220,38,38,0.06); border: 1px solid rgba(220,38,38,0.2); border-radius: var(--radius-sm); color: #dc2626; padding: 14px 18px; font-size: 14px; margin-top: 16px; text-align: center; font-weight: 500; }
     @media (max-width: 900px) {
       .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
       .contact-form-card { padding: 28px; }
@@ -211,18 +213,21 @@
       <div class="contact-form-card">
         <h2>Book Your Free Audit</h2>
         <p class="form-sub">Tell us about your brand and we'll map out exactly what's possible on TikTok Shop.</p>
-        <form class="cform-grid" id="contactPageForm" action="https://formspree.io/f/xpwzgvqk" method="POST">
+        <form class="cform-grid" id="contactPageForm" action="https://formspree.io/f/xpwzgvqk" method="POST" novalidate>
           <div class="cform-group">
             <label for="cp-first">First Name</label>
-            <input type="text" id="cp-first" name="first_name" placeholder="Jane" required />
+            <input type="text" id="cp-first" name="first_name" placeholder="Jane" required aria-describedby="err-first" />
+            <span class="cform-error" id="err-first" role="alert"></span>
           </div>
           <div class="cform-group">
             <label for="cp-last">Last Name</label>
-            <input type="text" id="cp-last" name="last_name" placeholder="Smith" required />
+            <input type="text" id="cp-last" name="last_name" placeholder="Smith" required aria-describedby="err-last" />
+            <span class="cform-error" id="err-last" role="alert"></span>
           </div>
           <div class="cform-group">
             <label for="cp-brand">Brand / Company</label>
-            <input type="text" id="cp-brand" name="brand" placeholder="Your Brand" required />
+            <input type="text" id="cp-brand" name="brand" placeholder="Your Brand" required aria-describedby="err-brand" />
+            <span class="cform-error" id="err-brand" role="alert"></span>
           </div>
           <div class="cform-group">
             <label for="cp-position">Your Role</label>
@@ -230,7 +235,8 @@
           </div>
           <div class="cform-group">
             <label for="cp-email">Email Address</label>
-            <input type="email" id="cp-email" name="email" placeholder="you@yourbrand.com" required />
+            <input type="email" id="cp-email" name="email" placeholder="you@yourbrand.com" required aria-describedby="err-email" />
+            <span class="cform-error" id="err-email" role="alert"></span>
           </div>
           <div class="cform-group">
             <label for="cp-phone">Phone Number</label>
@@ -261,8 +267,9 @@
             <textarea id="cp-message" name="message" placeholder="What do you sell? Where are you now? What are you trying to achieve on TikTok Shop?"></textarea>
           </div>
           <div class="full">
-            <button type="submit" class="btn btn-primary cform-submit">Submit &rarr;</button>
+            <button type="submit" id="cpSubmit" class="btn btn-primary cform-submit">Submit &rarr;</button>
             <div class="cform-success" id="cpFormSuccess">Thanks! We'll be in touch within 24 hours.</div>
+            <div class="cform-failure" id="cpFormFailure" role="alert">Something went wrong. Please try again or email us directly.</div>
           </div>
         </form>
       </div>
@@ -275,7 +282,7 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <img src="tockit-logo-dark.jpg" alt="Tockit" class="footer-logo-img" />
+          <img src="tockit-logo-new.png" alt="Tockit" class="footer-logo-img" />
           <p class="footer-tagline">TikTok Shop growth. No nonsense.</p>
           <div class="footer-social">
             <a href="https://www.instagram.com/tockit" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
@@ -320,21 +327,58 @@
   <script src="script.js" defer></script>
 
   <script>
-    const cpForm = document.getElementById('contactPageForm');
-    const cpSuccess = document.getElementById('cpFormSuccess');
-    if (cpForm) {
-      cpForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const data = new FormData(cpForm);
-        try {
-          const res = await fetch(cpForm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
-          if (res.ok) {
-            cpForm.style.display = 'none';
-            cpSuccess.style.display = 'block';
-          }
-        } catch(err) { cpForm.submit(); }
-      });
-    }
+  const cpForm = document.getElementById('contactPageForm');
+  const cpSuccess = document.getElementById('cpFormSuccess');
+  const cpFailure = document.getElementById('cpFormFailure');
+  const cpSubmit = document.getElementById('cpSubmit');
+
+  function showErr(id, msg) {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = msg; el.style.display = 'block'; }
+  }
+  function clearErr(id) {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = ''; el.style.display = 'none'; }
+  }
+  function validateForm() {
+    let ok = true;
+    const first = document.getElementById('cp-first');
+    if (!first || !first.value.trim()) { showErr('err-first', 'Please enter your first name.'); ok = false; } else clearErr('err-first');
+    const last = document.getElementById('cp-last');
+    if (!last || !last.value.trim()) { showErr('err-last', 'Please enter your last name.'); ok = false; } else clearErr('err-last');
+    const brand = document.getElementById('cp-brand');
+    if (!brand || !brand.value.trim()) { showErr('err-brand', 'Please enter your brand or company name.'); ok = false; } else clearErr('err-brand');
+    const email = document.getElementById('cp-email');
+    if (!email || !email.value.trim()) { showErr('err-email', 'Please enter your email address.'); ok = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { showErr('err-email', 'Please enter a valid email address.'); ok = false; }
+    else clearErr('err-email');
+    return ok;
+  }
+  if (cpForm) {
+    ['cp-first','cp-last','cp-brand','cp-email'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('blur', validateForm);
+    });
+    cpForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!validateForm()) return;
+      cpSubmit.disabled = true;
+      cpSubmit.textContent = 'Sending\u2026';
+      cpFailure.style.display = 'none';
+      var data = new FormData(cpForm);
+      try {
+        var res = await fetch(cpForm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+        if (res.ok) {
+          cpForm.style.display = 'none';
+          cpSuccess.style.display = 'block';
+        } else { throw new Error('server'); }
+      } catch(err) {
+        cpSubmit.disabled = false;
+        cpSubmit.textContent = 'Submit \u2192';
+        cpFailure.style.display = 'block';
+      }
+    });
+  }
   </script>
 
   <div class="cookie-notice" id="cookieNotice">
