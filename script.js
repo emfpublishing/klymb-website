@@ -232,7 +232,7 @@ document.querySelectorAll('.service-card, .case-card, .sw-card, .qualify-card, .
 /* ============================================================
    MAGNETIC BUTTONS + SHINE
    ============================================================ */
-document.querySelectorAll('.btn-primary').forEach(btn => {
+document.querySelectorAll('.btn-primary:not([type="submit"])').forEach(btn => {
   btn.addEventListener('mousemove', e => {
     const r  = btn.getBoundingClientRect();
     const dx = (e.clientX - r.left - r.width  / 2) * 0.25;
