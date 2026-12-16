@@ -408,8 +408,8 @@ img { max-width: 100%; display: block; }
 .qualify-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(37,99,235,0.08); }
 .qualify-card--featured { background: #0F172A; border-color: #2563EB; }
 .qualify-card--featured .qualify-num { color: #93C5FD; opacity: 1; }
-.qualify-card--featured h3 { color: #ffffff; }
-.qualify-card--featured p { color: #ffffff; }
+.qualify-card--featured h3 { color: #ffffff !important; }
+.qualify-card--featured p { color: #ffffff !important; }
 .qualify-card--featured a { color: #60A5FA; }
 .qualify-num { font-size: 48px; font-weight: 800; color: var(--accent); letter-spacing: -0.04em; line-height: 1; opacity: 0.6; }
 .qualify-card h3 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin: 0; }
