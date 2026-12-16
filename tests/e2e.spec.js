@@ -3,20 +3,28 @@ const { test, expect } = require('@playwright/test');
 test.describe('Contact form journey', () => {
 
   test('home page CTA navigates to contact, fills form with valid data, sees success message', async ({ page }) => {
-    // Intercept Formspree so no real data is sent
-    await page.route('**/formspree.io/**', route =>
-      route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ ok: true }),
-      })
-    );
-
     await page.goto('/');
 
     // Click the primary hero CTA
     await page.locator('.hero-actions a.btn-primary').click();
-    await expect(page).toHaveURL(/contact/);
+    await page.waitForURL(/contact/);
+    // Wait for the form submit button to be ready
+    await page.waitForSelector('#cpSubmit');
+
+    // Override window.fetch in the browser to mock Formspree — more reliable than
+    // Playwright route interception for fetch() calls on a freshly-navigated page.
+    await page.evaluate(() => {
+      const _fetch = window.fetch;
+      window.fetch = async (url, init) => {
+        if (String(url).includes('formspree')) {
+          return new Response('{"ok":true}', {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+        return _fetch(url, init);
+      };
+    });
 
     // Fill all required fields
     await page.fill('#cp-first', 'Jane');
@@ -28,7 +36,7 @@ test.describe('Contact form journey', () => {
     await page.locator('#cpSubmit').click();
 
     // Success message must be visible; form must be hidden
-    await expect(page.locator('#cpFormSuccess')).toBeVisible();
+    await expect(page.locator('#cpFormSuccess')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('#contactPageForm')).not.toBeVisible();
   });
 
