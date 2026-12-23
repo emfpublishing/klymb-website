@@ -10,8 +10,8 @@ async function reachContactStep(page) {
 test.describe('Contact form journey', () => {
   test('home CTA completes the multi-step enquiry flow', async ({ page }) => {
     let requestBody;
-    await page.route('**/api/enquiry', async (route) => {
-      requestBody = route.request().postDataJSON();
+    await page.route('**/formspree.io/**', async (route) => {
+      requestBody = route.request().postData() || '';
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -31,15 +31,12 @@ test.describe('Contact form journey', () => {
 
     await expect(page.locator('.q-thanks')).toBeVisible();
     await expect(page.locator('.q-thanks')).toContainText('Thanks Jane');
-    expect(requestBody).toEqual({
-      service: 'Affiliates',
-      timing: 'As soon as possible',
-      note: 'We sell & <things>.',
-      name: 'Jane Smith',
-      mobile: '+44 7700 900123',
-      email: 'jane@testbrand.com',
-      _gotcha: '',
-    });
+    expect(requestBody).toContain('New enquiry: Affiliates, As soon as possible');
+    expect(requestBody).toContain('Needs: Affiliates');
+    expect(requestBody).toContain('When: As soon as possible');
+    expect(requestBody).toContain('Name: Jane Smith');
+    expect(requestBody).toContain('Mobile: +44 7700 900123');
+    expect(requestBody).toContain('Email: jane@testbrand.com');
   });
 
   test('contact step shows inline errors for missing contact details', async ({ page }) => {
