@@ -1,10 +1,17 @@
 const { test, expect } = require('@playwright/test');
 
-test.describe('Contact form journey', () => {
+async function reachContactStep(page) {
+  await page.getByRole('button', { name: 'Affiliates' }).click();
+  await page.getByRole('button', { name: 'As soon as possible' }).click();
+  await page.locator('#q-note').fill('We sell & <things>.');
+  await page.getByRole('button', { name: 'Next' }).click();
+}
 
-  test('home page CTA navigates to contact, fills form with valid data, sees success message', async ({ page }) => {
-    // Intercept Formspree at network level before any navigation
-    await page.route('**/formspree.io/**', async route => {
+test.describe('Contact form journey', () => {
+  test('home CTA completes the multi-step enquiry flow', async ({ page }) => {
+    let requestBody;
+    await page.route('**/api/enquiry', async (route) => {
+      requestBody = route.request().postDataJSON();
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -13,47 +20,37 @@ test.describe('Contact form journey', () => {
     });
 
     await page.goto('/');
-    await page.locator('.hero-actions a.btn-primary').click();
+    await page.locator('.hero .actions a[href="/contact.html"]').click();
     await page.waitForURL(/contact/);
-    await page.waitForLoadState('load');
+    await reachContactStep(page);
 
-    await page.locator('#cp-first').fill('Jane');
-    await page.locator('#cp-last').fill('Smith');
-    await page.locator('#cp-brand').fill('Test Brand Ltd');
-    await page.locator('#cp-email').fill('jane@testbrand.com');
+    await page.locator('#q-name').fill('Jane Smith');
+    await page.locator('#q-mobile').fill('+44 7700 900123');
+    await page.locator('#q-email').fill('jane@testbrand.com');
+    await page.getByRole('button', { name: 'Send' }).click();
 
-    // requestSubmit() is the browser-native equivalent of clicking the submit button:
-    // it runs constraint validation, fires the submit event, and triggers the handler.
-    // Using it here avoids GSAP / overlay interactions with mouse-pointer simulation.
-    await page.evaluate(() => {
-      document.getElementById('contactPageForm').requestSubmit(
-        document.getElementById('cpSubmit')
-      );
+    await expect(page.locator('.q-thanks')).toBeVisible();
+    await expect(page.locator('.q-thanks')).toContainText('Thanks Jane');
+    expect(requestBody).toEqual({
+      service: 'Affiliates',
+      timing: 'As soon as possible',
+      note: 'We sell & <things>.',
+      name: 'Jane Smith',
+      mobile: '+44 7700 900123',
+      email: 'jane@testbrand.com',
+      _gotcha: '',
     });
-
-    await expect(page.locator('#cpFormSuccess')).toBeVisible({ timeout: 10000 });
-    await expect(page.locator('#contactPageForm')).not.toBeVisible();
   });
 
-  test('submitting empty form shows descriptive inline error messages', async ({ page }) => {
+  test('contact step shows inline errors for missing contact details', async ({ page }) => {
     await page.goto('/contact.html');
-    await page.waitForLoadState('load');
+    await reachContactStep(page);
 
-    await page.locator('#cpSubmit').click();
+    await page.getByRole('button', { name: 'Send' }).click();
 
-    await expect(page.locator('#err-first')).toBeVisible();
-    await expect(page.locator('#err-first')).toContainText('first name');
-
-    await expect(page.locator('#err-last')).toBeVisible();
-    await expect(page.locator('#err-last')).toContainText('last name');
-
-    await expect(page.locator('#err-brand')).toBeVisible();
-    await expect(page.locator('#err-brand')).toContainText('brand');
-
-    await expect(page.locator('#err-email')).toBeVisible();
-    await expect(page.locator('#err-email')).toContainText('email');
-
-    await expect(page.locator('#contactPageForm')).toBeVisible();
+    await expect(page.locator('#err-name')).toContainText('Please enter your name');
+    await expect(page.locator('#err-mobile')).toContainText('phone number');
+    await expect(page.locator('#err-email')).toContainText('valid email');
+    await expect(page.locator('[data-step="contact"]')).toBeVisible();
   });
-
 });

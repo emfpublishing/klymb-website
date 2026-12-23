@@ -19,8 +19,24 @@ Preview locally: `python3 -m http.server 4173`, then open http://localhost:4173.
 - **Change a choice:** edit `QUESTIONS` at the top of `assets/js/enquiry.js` (label and icon path).
 - **Change a question's wording:** edit the `<h2>` in `contact.html`.
 - **Change the reply promise, email or storage address:** edit `CONFIG` in `assets/js/enquiry.js`.
-- **Storage and email alerts:** Formspree. Recipients and the spreadsheet export are set in its dashboard.
+- **Enquiry notifications:** sent to Telegram by `/api/enquiry`.
 - **Analytics:** events are sent to Plausible or GA4 if either script is on the page. Neither is yet.
+
+## Enquiry notification environment
+
+Required Vercel environment variables:
+
+- `TELEGRAM_BOT_TOKEN`
+- `TOCKIT_ENQUIRY_CHAT_ID`
+
+Vercel CLI setup:
+
+```sh
+vercel login
+vercel link
+vercel env add TELEGRAM_BOT_TOKEN
+vercel env add TOCKIT_ENQUIRY_CHAT_ID
+```
 
 ## Menu and footer
 
