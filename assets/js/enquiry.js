@@ -38,8 +38,6 @@ if (root) {
   let state = {};
   try { state = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { console.warn('Could not read saved answers', e); }
   let current = 0;
-  let sent = false;
-  let partialSent = false;
 
   const track = (event, props = {}) => {
     window.plausible?.(event, { props });
@@ -121,15 +119,7 @@ if (root) {
     catch (e) { console.warn('Could not read send history', e); return []; }
   };
 
-  // Also tell the owner's AI agent (api/enquiry.js). Formspree is the record, so a failure here never blocks the visitor.
-  const alertAgent = (status) => {
-    const { service, timing, note, name, mobile, email } = state;
-    fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status, service, timing, note, name, mobile, email }), keepalive: true })
-      .then((res) => { if (!res.ok) console.warn(`Agent alert failed: ${res.status}`); })
-      .catch((e) => console.warn('Agent alert failed', e));
-  };
-
-  const post = (status) => {
+  const post = () => {
     const summary = [
       `Needs: ${state.service || 'not answered'}`,
       `When: ${state.timing || 'not answered'}`,
@@ -139,23 +129,12 @@ if (root) {
       `Email: ${state.email?.trim() || 'not given'}`,
     ].join('\n');
     const data = new FormData();
-    data.append('_subject', `${status === 'partial' ? 'Unfinished enquiry' : 'New enquiry'}: ${state.service || 'general'}, ${state.timing || 'timing not given'}`);
-    data.append('status', status);
+    data.append('_subject', `New enquiry: ${state.service || 'general'}, ${state.timing || 'timing not given'}`);
     data.append('summary', summary);
     if (!checks.email(state.email || '')) data.append('email', state.email.trim()); // sets reply-to
-    alertAgent(status);
     return fetch(CONFIG.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' }, keepalive: true, signal: AbortSignal.timeout?.(CONFIG.timeoutMs) })
       .then((res) => { if (!res.ok) throw new Error(`Send failed: ${res.status}`); });
   };
-
-  // Someone who leaves after giving contact details is still a lead: send it once
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'hidden' || sent || partialSent || form.elements._gotcha.value) return;
-    if (checks.email(state.email || '') && checks.mobile(state.mobile || '')) return;
-    if (recentSends().length >= CONFIG.maxPerHour) return;
-    partialSent = true;
-    post('partial').catch((e) => { partialSent = false; console.warn(e); });
-  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -170,11 +149,10 @@ if (root) {
     submit.textContent = 'Sending…';
     try {
       if (!form.elements._gotcha.value) { // bots fill the hidden field: thank them and send nothing
-        await post('complete');
+        await post();
         localStorage.setItem(`${KEY}-sends`, JSON.stringify([...history, Date.now()]));
         track('Enquiry completed', { service: state.service, timing: state.timing });
       }
-      sent = true;
       root.querySelector('.q-thanks').textContent = `Thanks ${state.name.trim().split(/\s+/)[0]}, we'll be in touch ${CONFIG.replyBy}.`;
       sessionStorage.removeItem(KEY);
       show(STEPS.length);
