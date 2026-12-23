@@ -2,108 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#2563EB" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page Not Found | Tockit</title>
   <meta name="robots" content="noindex" />
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    .notfound-page {
-      min-height: 100vh;
-      background: #070B14;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      padding: calc(var(--banner-h) + var(--nav-h) + 60px) 28px 80px;
-    }
-    .notfound-page::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37,99,235,0.14) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .notfound-inner {
-      position: relative;
-      text-align: center;
-      max-width: 560px;
-    }
-    .notfound-num {
-      font-size: clamp(96px, 18vw, 180px);
-      font-weight: 800;
-      color: #2563EB;
-      letter-spacing: -0.06em;
-      line-height: 1;
-      margin: 0 0 16px;
-      opacity: 0.9;
-    }
-    .notfound-title {
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 700;
-      color: #F8FAFC;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin: 0 0 16px;
-    }
-    .notfound-sub {
-      font-size: 16px;
-      color: rgba(248,250,252,0.72);
-      line-height: 1.65;
-      margin: 0 0 40px;
-    }
-    .notfound-actions {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .notfound-page .btn-ghost {
-      color: rgba(248,250,252,0.85);
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.2) inset;
-    }
-    .notfound-page .btn-ghost:hover {
-      color: #fff;
-      background: rgba(255,255,255,0.08);
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.35) inset;
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
 </head>
 <body>
 
-  <div class="progress-bar" id="progressBar"></div>
-  <div id="site-nav"></div>
-  <script src="nav.js?v=2" defer></script>
-
-  <main class="notfound-page">
-    <div class="notfound-inner">
-      <p class="notfound-num">404</p>
-      <h1 class="notfound-title">Nothing here.</h1>
-      <p class="notfound-sub">The page you're looking for has moved or doesn't exist. Head back to the homepage or book a free audit to get started.</p>
-      <div class="notfound-actions">
-        <a href="/" class="btn btn-ghost">← Back to Home</a>
-        <a href="/contact.html" class="btn btn-primary">Book a Free Audit &rarr;</a>
-      </div>
+<main id="top">
+  <section class="page-hero page-end notfound">
+    <p class="num">404</p>
+    <h1>Nothing here.</h1>
+    <p class="lede">The page you're looking for has moved or doesn't exist. Head back to the homepage or book a free audit to get started.</p>
+    <div class="actions">
+      <a class="textlink" href="/">← Back to Home</a>
+      <a class="btn big" href="/contact.html">Book a Free Audit &rarr;</a>
     </div>
-  </main>
+  </section>
+</main>
 
-  <script src="script.js" defer></script>
-
-  <div class="cookie-notice" id="cookieNotice">
-    <p>We use cookies to improve your experience. By continuing to use this site, you agree to our use of cookies.</p>
-    <div class="cookie-actions">
-      <button class="btn btn-primary" id="cookieAccept" style="padding:8px 20px;font-size:13px;min-height:36px;">Accept</button>
-      <a href="#" class="cookie-dismiss">Dismiss</a>
-    </div>
-  </div>
-
-  <div class="sticky-mobile-cta" id="stickyMobileCta">
-    <a href="/contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Book a Free Audit</a>
-  </div>
-
-  <button class="scroll-top" id="scrollTop" aria-label="Back to top">&#8593;</button>
-
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#2563EB" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Perfume Shark Case Study | Tockit</title>
   <meta name="description" content="How Tockit scaled Perfume Shark from £1k to £40k per month in 60 days on TikTok Shop UK." />
@@ -16,150 +16,6 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Perfume Shark Case Study | Tockit" />
   <meta name="twitter:description" content="How Tockit scaled Perfume Shark from £1k to £40k per month in 60 days on TikTok Shop UK." />
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    .cs-page { background: #f5f0eb; }
-
-    /* HERO SPLIT */
-    .cs-hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 80vh;
-      margin-top: calc(var(--nav-h) + var(--banner-h));
-    }
-    .cs-hero-photo {
-      background: #ddd;
-      overflow: hidden;
-      position: relative;
-    }
-    .cs-hero-photo img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .cs-hero-photo-placeholder {
-      width: 100%; height: 100%;
-      min-height: 480px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 12px;
-      background: #e8e0d8;
-      color: #999;
-      font-size: 14px;
-      border: 2px dashed #ccc;
-    }
-    .cs-hero-text {
-      background: #f5f0eb;
-      display: flex;
-      align-items: flex-start;
-      padding: 80px 72px;
-    }
-    .cs-hero-text-inner { max-width: 480px; }
-    .cs-hero-title {
-      font-family: var(--font-sans);
-      font-size: clamp(36px, 5vw, 64px);
-      font-weight: 800;
-      color: #111;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin: 0 0 12px;
-    }
-    .cs-hero-sub {
-      font-family: var(--font-sans);
-      font-size: clamp(30px, 4vw, 52px);
-      font-weight: 700;
-      color: #2563EB;
-      line-height: 1.1;
-      margin: 0;
-    }
-
-    /* STATS BAR */
-    .cs-stats-bar { background: #0F172A; display: flex; flex-wrap: wrap; }
-    .cs-stat-cell { flex: 1; min-width: 180px; padding: 36px 40px; border-right: 1px solid rgba(255,248,236,0.15); }
-    .cs-stat-cell:last-child { border-right: none; }
-    .cs-stat-cell-val { font-size: clamp(28px,3.5vw,44px); font-weight: 800; color: #F8FAFC; letter-spacing: -0.03em; line-height: 1; display: block; margin-bottom: 8px; }
-    .cs-stat-cell-label { font-size: 13px; font-weight: 600; color: rgba(248,250,252,0.85); display: block; margin-bottom: 2px; }
-    @media(max-width:600px) { .cs-stats-bar { background: #F1F5F9; } .cs-stat-cell { flex: 0 0 50%; min-width: 0; box-sizing: border-box; border-right: none; border-bottom: 1px solid rgba(37,99,235,0.2); padding: 24px 20px; } .cs-stat-cell:nth-child(odd) { border-right: 1px solid rgba(37,99,235,0.2); } .cs-stat-cell:last-child { border-bottom: none; } .cs-stat-cell-val { font-size: 32px; color: #2563EB; } .cs-stat-cell-label { color: #2563EB; } }
-
-    /* BRIEF */
-    .cs-brief {
-      background: #f5f0eb;
-      padding: 80px 0 100px;
-    }
-    .cs-brief-inner {
-      max-width: 720px;
-    }
-    .cs-brief-label {
-      font-size: 14px;
-      color: #888;
-      margin-bottom: 16px;
-      display: block;
-    }
-    .cs-brief h2 {
-      font-size: clamp(22px, 2.5vw, 28px);
-      font-weight: 800;
-      color: #111;
-      margin: 0 0 20px;
-      letter-spacing: -0.02em;
-    }
-    .cs-brief h3 {
-      font-size: clamp(16px, 2vw, 20px);
-      font-weight: 700;
-      color: #111;
-      margin: 48px 0 12px;
-      padding-top: 48px;
-      border-top: 1px solid rgba(26,5,16,0.1);
-    }
-    .cs-brief p {
-      font-size: 15px;
-      color: #444;
-      line-height: 1.8;
-      margin: 0 0 16px;
-    }
-    .cs-brief p:last-child { margin-bottom: 0; }
-    .cs-brief .cs-result-callout {
-      background: #0F172A;
-      color: #fff;
-      border-radius: 14px;
-      padding: 20px 28px;
-      font-size: 15px;
-      font-weight: 600;
-      margin: 32px 0;
-      line-height: 1.6;
-      display: block;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    /* PLACEHOLDER STYLE */
-    .cs-ph {
-      background: rgba(37,99,235,0.08);
-      border: 1px dashed rgba(37,99,235,0.3);
-      border-radius: 4px;
-      padding: 1px 8px;
-      color: #2563EB;
-      font-size: 13px;
-      font-style: italic;
-    }
-
-    @media (max-width: 900px) {
-      .cs-hero { grid-template-columns: 1fr; min-height: auto; }
-      .cs-hero-photo { min-height: 360px; }
-      .cs-hero-text { padding: 56px 32px; }
-    }
-    @media (max-width: 600px) {
-      .cs-hero-text { padding: 40px 24px; }
-      .cs-brief { padding: 56px 0 72px; }
-    }
-    /* VIDEO CARDS */
-    .cs-videos { background: #070B14; padding: 100px 0; }
-    .cs-videos-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(248,250,252,0.85); margin-bottom: 40px; display: block; }
-    .cs-video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-    .cs-video-card { border-radius: 16px; overflow: hidden; background: #0D1526; border: 1px solid rgba(37,99,235,0.15); }
-    .cs-video-placeholder { aspect-ratio: 9/16; max-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: rgba(37,99,235,0.3); font-size: 13px; border-bottom: 1px solid rgba(37,99,235,0.1); }
-    .cs-video-info { padding: 16px 20px; }
-    .cs-video-title { font-size: 14px; font-weight: 700; color: #F8FAFC; display: block; margin-bottom: 2px; }
-    .cs-video-sub { font-size: 12px; color: rgba(248,250,252,0.72); }
-    @media(max-width:600px) { .cs-video-grid { grid-template-columns: 1fr; } }
-  </style>
-
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -186,173 +42,62 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/case.css">
 </head>
-<body class="cs-page">
-  <div class="progress-bar" id="progressBar"></div>
-  <div id="site-nav"></div>
-  <script src="nav.js?v=2" defer></script>
+<body>
 
-  <!-- HERO -->
-  <section class="cs-hero">
-    <div class="cs-hero-text">
-      <div class="cs-hero-text-inner">
-        <a href="/results.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;margin-bottom:20px;opacity:0.85;">&#8592; All case studies</a>
-        <h1 class="cs-hero-title">Perfume Shark &pound;1k to &pound;40k</h1>
-        <p class="cs-hero-sub">In 60 Days.</p>
-      </div>
-    </div>
-    <div class="cs-hero-photo" style="background: #0a0a0a; display:flex; align-items:center; justify-content:center;">
-      <span style="font-size:clamp(32px,5vw,56px); font-weight:800; color:#fff; letter-spacing:-0.03em; text-align:center; padding:40px;">Perfume<br>Shark</span>
+<main id="top">
+  <section class="page-hero case-hero">
+    <a class="textlink" href="/results.html">&#8592; All case studies</a>
+    <h1>Perfume Shark &pound;1k to &pound;40k <span>In 60 Days.</span></h1>
+    <div class="media case-media case-name ink-fill"><p>Perfume<br>Shark</p></div>
+  </section>
+
+  <section class="section dark case-stats">
+    <dl class="stats">
+      <div class="rise"><dt>GMV growth in 60 days</dt><dd>&pound;1k &rarr; &pound;40k</dd></div>
+      <div class="rise"><dt>Revenue multiplier</dt><dd>40&times;</dd></div>
+      <div class="rise"><dt>Days to &pound;40k/month</dt><dd>60</dd></div>
+      <div class="rise"><dt>Category</dt><dd>Fragrance</dd></div>
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="copy case-copy">
+      <h2>The Brief</h2>
+      <p>Perfume Shark arrived at Tockit generating around &pound;1,000 per month on TikTok Shop. The fragrance category is one of TikTok most competitive: dominated by established brands, dupes culture, and creators who have built audiences purely around scent reviews. Getting cut through requires a very specific approach.</p>
+      <h3>Understanding the Category</h3>
+      <p>Before touching affiliates or content, we mapped the fragrance landscape on TikTok Shop UK. Dupes and designer alternatives were the dominant content format: creators comparing expensive scents to affordable alternatives. We identified that Perfume Shark sat in a strong position for this format: quality fragrance at accessible price points, with enough variety to fuel comparison content at scale.</p>
+      <p>The insight: lean into the dupe culture rather than fight it. Brief creators to position Perfume Shark as the smarter choice: same quality, fraction of the cost. This angle resonates immediately with TikTok fragrance audiences.</p>
+      <h3>Affiliate Build and Content Strategy</h3>
+      <p>We recruited creators specifically from the fragrance and beauty niches, people already posting scent content to audiences who buy fragrance on TikTok. Hooks were built around comparison, discovery, and value: &ldquo;I found a dupe for [designer scent] and it is actually better.&rdquo; &ldquo;Five fragrances under &pound;30 that last all day.&rdquo; These formats have proven conversion rates because they serve genuine buyer intent.</p>
+      <p>Every creator was briefed with specific product recommendations matched to their audience profile. A creator whose audience skews younger got summer and fresh scents. A creator with an older demographic got warmer, more complex fragrance profiles. Personalisation at the brief level drives significantly better content.</p>
+      <h3>Results</h3>
+      <p>Growth was fast. Within 30 days monthly GMV had reached &pound;15,000. By day 60, Perfume Shark was generating &pound;40,000 per month, a 40&times; increase from their starting point. The brand had gone from obscurity to one of the fastest-growing fragrance sellers on TikTok Shop UK.</p>
+      <p class="tile lemon">Result: &pound;1k to &pound;40k in 60 days. 40&times; revenue growth through creator-led fragrance content built on dupe culture and audience-matched briefs.</p>
+      <h3>Why It Worked</h3>
+      <p>Fragrance is a sensory product: you cannot smell it through a screen. That makes social proof everything. When a creator with 50,000 engaged followers says this scent is worth buying, that is more powerful than any product description. We just needed to find the right creators, give them the right brief, and get out of the way.</p>
     </div>
   </section>
 
-  <!-- STATS BAR -->
-  <div class="cs-stats-bar">
-    <div class="cs-stat-cell">
-      <span class="cs-stat-cell-val">&pound;1k &rarr; &pound;40k</span>
-      <span class="cs-stat-cell-label">GMV growth in 60 days</span>
-    </div>
-    <div class="cs-stat-cell">
-      <span class="cs-stat-cell-val">40&times;</span>
-      <span class="cs-stat-cell-label">Revenue multiplier</span>
-    </div>
-    <div class="cs-stat-cell">
-      <span class="cs-stat-cell-val">60</span>
-      <span class="cs-stat-cell-label">Days to &pound;40k/month</span>
-    </div>
-    <div class="cs-stat-cell">
-      <span class="cs-stat-cell-val">Fragrance</span>
-      <span class="cs-stat-cell-label">Category</span>
-    </div>
-  </div>
-
-  <!-- THE BRIEF -->
-  <section class="cs-brief">
-    <div class="container">
-      <div class="cs-brief-inner">
-        <h2>The Brief</h2>
-        <p>Perfume Shark arrived at Tockit generating around &pound;1,000 per month on TikTok Shop. The fragrance category is one of TikTok most competitive &mdash; dominated by established brands, dupes culture, and creators who have built audiences purely around scent reviews. Getting cut through requires a very specific approach.</p>
-
-        <h3>Understanding the Category</h3>
-        <p>Before touching affiliates or content, we mapped the fragrance landscape on TikTok Shop UK. Dupes and designer alternatives were the dominant content format &mdash; creators comparing expensive scents to affordable alternatives. We identified that Perfume Shark sat in a strong position for this format: quality fragrance at accessible price points, with enough variety to fuel comparison content at scale.</p>
-        <p>The insight: lean into the dupe culture rather than fight it. Brief creators to position Perfume Shark as the smarter choice &mdash; same quality, fraction of the cost. This angle resonates immediately with TikTok fragrance audiences.</p>
-
-        <h3>Affiliate Build and Content Strategy</h3>
-        <p>We recruited creators specifically from the fragrance and beauty niches &mdash; people already posting scent content to audiences who buy fragrance on TikTok. Hooks were built around comparison, discovery, and value: &ldquo;I found a dupe for [designer scent] and it is actually better.&rdquo; &ldquo;Five fragrances under &pound;30 that last all day.&rdquo; These formats have proven conversion rates because they serve genuine buyer intent.</p>
-        <p>Every creator was briefed with specific product recommendations matched to their audience profile. A creator whose audience skews younger got summer and fresh scents. A creator with an older demographic got warmer, more complex fragrance profiles. Personalisation at the brief level drives significantly better content.</p>
-
-        <h3>Results</h3>
-        <p>Growth was fast. Within 30 days monthly GMV had reached &pound;15,000. By day 60, Perfume Shark was generating &pound;40,000 per month &mdash; a 40&times; increase from their starting point. The brand had gone from obscurity to one of the fastest-growing fragrance sellers on TikTok Shop UK.</p>
-
-        <div class="cs-result-callout">Result: &pound;1k to &pound;40k in 60 days. 40&times; revenue growth through creator-led fragrance content built on dupe culture and audience-matched briefs.</div>
-
-        <h3>Why It Worked</h3>
-        <p>Fragrance is a sensory product &mdash; you cannot smell it through a screen. That makes social proof everything. When a creator with 50,000 engaged followers says this scent is worth buying, that is more powerful than any product description. We just needed to find the right creators, give them the right brief, and get out of the way.</p>
-      </div>
-      </div>
+  <section class="section">
+    <div class="head rise"><div><p class="eyebrow">More Results</p><h2>More brands we have scaled</h2></div></div>
+    <div class="grid case-related">
+      <a class="card rise" href="/case-study-emf.html"><span class="shot lemon"><img src="/assets/img/book.jpg" alt="" style="object-position:50% 40%"></span><span>Books &amp; Gifting</span><strong>EMF Publishing: &pound;200k/month in 5 months</strong><span>Zero to &pound;200,000 in a single month within five months. #1 in Books on TikTok Shop UK.</span><span class="cta">Read case study &rarr;</span></a>
+      <a class="card rise" href="/case-study-fuzzoff.html"><span class="shot coral"><img src="/assets/img/fuzz.jpg" alt="" style="object-position:50% 50%"></span><span>Beauty &amp; Personal Care</span><strong>Fuzz Off: &pound;2k to &pound;20k in 60 days</strong><span>Affiliate-led before-and-after content took a hair removal brand from &pound;2k to &pound;20k per month in 60 days.</span><span class="cta">Read case study &rarr;</span></a>
+      <a class="card rise" href="/case-study-my-candy-shop.html"><span class="shot pink case-name" aria-hidden="true">My Candy<br>Shop</span><span>FMCG &amp; Confectionery</span><strong>My Candy Shop: 100% growth in 30 days</strong><span>A content angle reset doubled monthly GMV from &pound;10k to &pound;20k in a single month.</span><span class="cta">Read case study &rarr;</span></a>
     </div>
   </section>
 
-  <section class="related-section">
-    <div class="container">
-      <p class="related-eyebrow">More Results</p>
-      <h2 class="section-title">More brands we have scaled</h2>
-      <div class="related-grid">
-        <a href="/case-study-emf.html" class="related-card">
-          <span class="related-card-label">Books &amp; Gifting</span>
-          <h3>EMF Publishing &mdash; &pound;200k/month in 5 months</h3>
-          <p>Zero to &pound;200,000 in a single month within five months. #1 in Books on TikTok Shop UK.</p>
-          <span class="related-card-cta">Read case study &rarr;</span>
-        </a>
-        <a href="/case-study-fuzzoff.html" class="related-card">
-          <span class="related-card-label">Beauty &amp; Personal Care</span>
-          <h3>Fuzz Off &mdash; &pound;2k to &pound;20k in 60 days</h3>
-          <p>Affiliate-led before-and-after content took a hair removal brand from &pound;2k to &pound;20k per month in 60 days.</p>
-          <span class="related-card-cta">Read case study &rarr;</span>
-        </a>
-        <a href="/case-study-my-candy-shop.html" class="related-card">
-          <span class="related-card-label">FMCG &amp; Confectionery</span>
-          <h3>My Candy Shop &mdash; 100% growth in 30 days</h3>
-          <p>A content angle reset doubled monthly GMV from &pound;10k to &pound;20k in a single month.</p>
-          <span class="related-card-cta">Read case study &rarr;</span>
-        </a>
-      </div>
-    </div>
+  <section class="closer case-closer">
+    <p class="eyebrow">Get Started</p>
+    <h2 class="rise">Ready to 10× Your<br />TikTok Shop Revenue?</h2>
+    <p>Book a free audit. We will show you what a creator-led strategy looks like for your brand and what GMV is realistic in 60 days.</p>
+    <a class="btn big" href="/contact.html">Book a Free Audit</a>
   </section>
+</main>
 
-  <section class="cta-section">
-    <div class="container">
-      <div class="cta-inner">
-        <span class="section-tag">Get Started</span>
-        <h2 class="cta-title">Ready to 10× Your<br />TikTok Shop Revenue?</h2>
-        <p class="cta-sub">Book a free audit. We will show you what a creator-led strategy looks like for your brand and what GMV is realistic in 60 days.</p>
-        <div class="cta-actions">
-          <a href="/contact.html" class="btn btn-primary btn-lg">Book a Free Audit</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="tockit-logo-new.png" alt="Tockit" class="footer-logo-img"  loading="lazy" />
-          <p class="footer-tagline">TikTok Shop growth. No nonsense.</p>
-          <div class="footer-social">
-            <a href="https://www.instagram.com/tockit" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.tiktok.com/@tockit" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.03-.08z"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="footer-links">
-          <div class="footer-col">
-            <h4>Services</h4>
-            <a href="/affiliate-management.html">Affiliate Management</a>
-            <a href="/shop-optimisation.html">Shop Optimisation</a>
-            <a href="/tiktok-content.html">Content Strategy</a>
-            <a href="/paid-media.html">Paid Media</a>
-            <a href="/live-management.html">Live Management</a>
-          </div>
-          <div class="footer-col">
-            <h4>Company</h4>
-            <a href="/#how-it-works">How It Works</a>
-            <a href="/#about">About</a>
-            <a href="/results.html">Case Studies</a>
-            <a href="/contact.html">Contact</a>
-          </div>
-          <div class="footer-col">
-            <h4>Legal</h4>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Tockit. All rights reserved.</p>
-        <p>UK TikTok Shop Growth Agency</p>
-      </div>
-    </div>
-  </footer>
-
-  <button class="scroll-top" id="scrollTop" aria-label="Back to top">&uarr;</button>
-  <script src="gsap.min.js" defer></script>
-  <script src="ScrollTrigger.min.js" defer></script>
-  <script src="script.js" defer></script>
-
-<div class="cookie-notice" id="cookieNotice">
-  <p>We use cookies to improve your experience. By continuing to use this site, you agree to our use of cookies.</p>
-  <div class="cookie-actions">
-    <button class="btn btn-primary" id="cookieAccept" style="padding:8px 20px;font-size:13px;min-height:36px;">Accept</button>
-    <a href="#" class="cookie-dismiss">Dismiss</a>
-  </div>
-</div>
-
-<div class="sticky-mobile-cta" id="stickyMobileCta">
-  <a href="/contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Book a Free Audit</a>
-</div>
-
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+
+/* ---------- Results, contact, legal, 404 ---------- */
+.page-end{padding-bottom:var(--gap)}
+.page-hero+.section{padding-top:clamp(3rem,6vw,5rem)}
+.page-end .copy{margin-inline:auto}
+.page-end .copy>:first-child{margin-top:0}
+
+.head .eyebrow{margin-bottom:.75rem}
+.head .sub{color:var(--mute);max-width:26em;font-size:1.15rem}
+.figures{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;border-top:1px solid var(--line);padding-top:.75rem;align-self:stretch}
+.figures b{display:block;color:var(--ink);font-size:1.6rem;font-weight:600;letter-spacing:-.018em;font-variant-numeric:tabular-nums}
+
+.form button:disabled{opacity:.6;cursor:default}
+
+.notfound .num{font-size:clamp(6rem,22vw,16rem);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--blue)}

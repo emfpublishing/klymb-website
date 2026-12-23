@@ -1,0 +1,29 @@
+/* Extras for the five service pages; everything else comes from theme.css */
+.page-hero em{font-style:normal;color:var(--blue)}
+.figures{padding-top:clamp(4rem,8vw,7rem)}
+.figures .stats,.dark .stats{text-align:center}
+.pairs{grid-template-columns:1fr 1fr}
+.intro{max-width:52rem;margin-bottom:3.5rem}
+.intro .eyebrow,.feature .eyebrow,.related .eyebrow{margin-bottom:1rem}
+.how .intro h2{margin-bottom:0}
+.intro h2+p,.feature p{color:var(--mute);font-size:1.15rem;margin-top:1.25rem}
+.proof{display:flex;flex-direction:column;gap:.9rem}
+.proof h3{margin:0}
+.proof .kicker{color:var(--mute);font-size:.95rem}
+.proof .result{font-size:clamp(2.2rem,3.6vw,3.2rem);font-weight:600;letter-spacing:-.028em;line-height:1.05;color:var(--blue)}
+.proof .growth{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem;margin-top:auto;padding-top:1rem;border-top:1px solid var(--line);font-weight:600}
+.growth small{display:block;color:var(--mute);font-weight:400}
+a.proof{transition:transform .35s var(--ease)}
+a.proof:hover{transform:translateY(-4px)}
+.feature{align-items:center;grid-template-columns:1.4fr 1fr}
+.feature h2{font-size:clamp(2rem,4vw,3.6rem)}
+.feature .textlink{display:inline-block;margin-top:2rem}
+.feature .media{width:100%;max-width:24rem;justify-self:center}
+.more{text-align:center;margin-top:3.5rem}
+.services.related h2{margin-bottom:3.5rem}
+.related span em{display:block;font-style:normal;font-size:1rem;letter-spacing:0;color:var(--mute);margin-bottom:.5rem}
+.related small b{display:block;font-weight:500;color:var(--ink);margin-top:.5rem}
+.closer .eyebrow{margin-bottom:1.25rem}
+.closer h2{font-size:clamp(2.6rem,6.5vw,6rem)}
+@media (max-width:860px){.feature{grid-template-columns:1fr}}
+@media (max-width:560px){.pairs{grid-template-columns:1fr}}

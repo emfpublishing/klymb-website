@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#2563EB" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Results &amp; Case Studies | Tockit TikTok Shop Agency</title>
   <meta name="description" content="Real results from real brands. See how Tockit has scaled TikTok Shop for brands across beauty, food, gifting, pet, and more." />
@@ -14,229 +14,6 @@
   <meta property="og:url" content="https://tockitagency.com/results.html" />
   <meta property="og:image" content="https://tockitagency.com/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    @font-face { font-family: 'Raveo'; font-weight: 400; src: url('fonts/Raveo-Regular.woff2') format('woff2'); }
-    @font-face { font-family: 'Raveo'; font-weight: 600; src: url('fonts/Raveo-SemiBold.woff2') format('woff2'); }
-    @font-face { font-family: 'Raveo'; font-weight: 700; src: url('fonts/Raveo-Bold.woff2') format('woff2'); }
-    @font-face { font-family: 'Raveo'; font-weight: 800; src: url('fonts/Raveo-ExtraBold.woff2') format('woff2'); }
-
-    /* PAGE HERO */
-    .results-hero {
-      padding: calc(var(--banner-h) + var(--nav-h) + 80px) 0 80px;
-      background: #070B14;
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-    }
-    .results-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(37,99,235,0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .results-hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-    .results-hero h1 {
-      font-size: clamp(44px, 7vw, 88px);
-      font-weight: 800;
-      color: #F8FAFC;
-      letter-spacing: -0.03em;
-      line-height: 1.0;
-      margin: 0 0 20px;
-    }
-    .results-hero h1 span { color: #60A5FA; }
-    .results-hero p {
-      font-size: clamp(16px, 2vw, 19px);
-      color: rgba(248,250,252,0.90);
-      line-height: 1.65;
-      max-width: 560px;
-      margin: 0 auto 40px;
-    }
-
-    /* STATS BAR */
-    .results-stats-bar {
-      background: #0D1526;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding: 32px 0;
-    }
-    .results-stats-inner {
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      flex-wrap: wrap;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-    .results-stat-item {
-      flex: 1;
-      min-width: 160px;
-      text-align: center;
-      padding: 16px 24px;
-      border-right: 1px solid rgba(255,255,255,0.08);
-    }
-    .results-stat-item:last-child { border-right: none; }
-    .results-stat-val {
-      display: block;
-      font-size: clamp(28px, 3.5vw, 40px);
-      font-weight: 800;
-      color: #F8FAFC;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-    .results-stat-val span { color: #60A5FA; }
-    .results-stat-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(248,250,252,0.82);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    @media (max-width: 600px) {
-      .results-stat-item { flex: 0 0 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
-      .results-stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.08); }
-      .results-stat-item:last-child, .results-stat-item:nth-last-child(2):nth-child(odd) { border-bottom: none; }
-    }
-
-    /* RESULTS GRID */
-    .results-section {
-      padding: 100px 0 120px;
-      background: var(--bg);
-    }
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 64px;
-    }
-    .result-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: all var(--transition);
-      position: relative;
-    }
-    .result-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(37,99,235,0.08);
-    }
-    .result-card--featured {
-      grid-column: span 2;
-      flex-direction: row;
-    }
-    .result-card-image {
-      aspect-ratio: 16/9;
-      overflow: hidden;
-      background: var(--bg-2);
-      flex-shrink: 0;
-    }
-    .result-card--featured .result-card-image {
-      aspect-ratio: unset;
-      width: 44%;
-      min-height: 280px;
-    }
-    .result-card-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .result-card-body {
-      padding: 32px 28px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .result-card--featured .result-card-body {
-      justify-content: center;
-      padding: 40px 36px;
-    }
-    .result-card-category {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    .result-card-brand {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      margin: 0 0 8px;
-    }
-    .result-card-desc {
-      font-size: 14px;
-      color: var(--text-2);
-      line-height: 1.65;
-      margin: 0 0 20px;
-      flex: 1;
-    }
-    .result-card-stats {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-    .result-stat {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .result-stat-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-    .result-stat-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-3);
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-    }
-    .result-card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 20px;
-      text-decoration: none;
-      transition: gap var(--transition);
-    }
-    .result-card-link:hover { gap: 10px; }
-
-    @media (max-width: 1024px) {
-      .results-grid { grid-template-columns: repeat(2, 1fr); }
-      .result-card--featured { grid-column: span 2; }
-    }
-    @media (max-width: 680px) {
-      .results-grid { grid-template-columns: 1fr; }
-      .result-card--featured { grid-column: span 1; flex-direction: column; }
-      .result-card--featured .result-card-image { width: 100%; min-height: 200px; aspect-ratio: 16/9; }
-      .results-section { padding: 72px 0; }
-    }
-  </style>
-
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -257,340 +34,80 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
 </head>
 <body>
 
-  <div class="progress-bar" id="progressBar"></div>
-  <div id="site-nav"></div>
-  <script src="nav.js?v=2" defer></script>
+<main id="top">
+  <section class="page-hero">
+    <p class="eyebrow">Our Track Record</p>
+    <h1>Real Brands. <span class="keep">Real Numbers.</span></h1>
+    <p class="lede">Every result below is from a brand we've worked with on TikTok Shop UK. No projections. No estimates. Just what actually happened.</p>
+    <div class="actions"><a class="btn big" href="/contact.html">Book a Free Audit &rarr;</a></div>
+  </section>
 
-  <!-- HERO -->
-  <section class="results-hero">
-    <div class="results-hero-inner">
-      <span class="section-tag" style="margin-bottom:24px;">Our Track Record</span>
-      <h1>Real Brands. <span>Real Numbers.</span></h1>
-      <p>Every result below is from a brand we've worked with on TikTok Shop UK. No projections. No estimates. Just what actually happened.</p>
-      <a href="/contact.html" class="btn btn-primary btn-lg">Book a Free Audit &rarr;</a>
+  <section class="section">
+    <dl class="stats">
+      <div><dt>Brands Scaled</dt><dd>25+</dd></div>
+      <div><dt>GMV Generated</dt><dd>£10m+</dd></div>
+      <div><dt>Affiliates Managed</dt><dd>35k+</dd></div>
+      <div><dt>Views Generated</dt><dd>250m+</dd></div>
+    </dl>
+  </section>
+
+  <section class="work">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Case Studies</p>
+        <h2>The Work</h2>
+      </div>
+      <p class="sub">Brands at every stage: launching from zero, breaking through ceilings, scaling to £100k+ months.</p>
+    </div>
+    <div class="results">
+      <a class="result rise" href="/case-study-emf.html">
+        <h3><img src="/assets/img/brands/emf.png" alt="EMF Publishing" width="410" height="200" style="height:3.2rem" loading="lazy"></h3><small>Books &amp; Gifting</small>
+        <strong>£0 to £200k</strong><span>a month, in five months</span><em>Read the case study →</em>
+      </a>
+      <a class="result rise" href="/case-study-fuzzoff.html">
+        <h3><img src="/assets/img/brands/fuzz-off.png" alt="Fuzz Off" width="600" height="98" style="height:1.4rem" loading="lazy"></h3><small>Beauty &amp; Personal Care</small>
+        <strong>£2k to £20k</strong><span>in 60 days</span><em>Read the case study →</em>
+      </a>
+      <a class="result rise" href="/case-study-petibo.html">
+        <h3><img src="/assets/img/brands/petibo.png" alt="Petibo Pet" width="390" height="200" style="height:3.4rem" loading="lazy"></h3><small>Pet &amp; Home</small>
+        <strong>£50k</strong><span>in a month, within 90 days of launch</span><em>Read the case study →</em>
+      </a>
+      <a class="result rise" href="/case-study-my-candy-shop.html">
+        <h3>My Candy Shop</h3><small>FMCG &amp; Confectionery</small>
+        <strong>£10k to £20k</strong><span>a month, in 30 days</span><em>Read the case study →</em>
+      </a>
+      <a class="result rise" href="/case-study-nesti.html">
+        <h3><img src="/assets/img/brands/nesti.png" alt="Nesti Shop" width="441" height="153" style="height:2.2rem" loading="lazy"></h3><small>FMCG</small>
+        <strong>45 days</strong><span>to sell out, with £10k profit in the first 30</span><em>Read the case study →</em>
+      </a>
+      <a class="result rise" href="/case-study-doughnotts.html">
+        <h3><img src="/assets/img/brands/doughnotts.png" alt="Doughnotts" width="149" height="149" style="height:3.6rem" loading="lazy"></h3><small>Food &amp; FMCG</small>
+        <strong>500</strong><span>affiliates in 60 days</span><em>Read the case study →</em>
+      </a>
+      <a class="result rise" href="/case-study-exploded-sweets.html">
+        <h3><img src="/assets/img/brands/exploded-sweets.png" alt="Exploded Sweets" width="327" height="200" style="height:3.2rem" loading="lazy"></h3><small>Food &amp; Confectionery</small>
+        <strong>From zero</strong><span>creators built for a brand new TikTok Shop</span><em>Read the case study →</em>
+      </a>
+      <a class="result rise" href="/case-study-perfume-shark.html">
+        <h3><img src="/assets/img/brands/perfume-shark.png" alt="Perfume Shark" width="600" height="44" style="height:0.8rem" loading="lazy"></h3><small>Fragrance</small>
+        <strong>£1k to £40k</strong><span>in 60 days</span><em>Read the case study →</em>
+      </a>
     </div>
   </section>
 
-  <!-- STATS BAR -->
-  <div class="results-stats-bar">
-    <div class="results-stats-inner">
-      <div class="results-stat-item">
-        <span class="results-stat-val">25<span>+</span></span>
-        <span class="results-stat-label">Brands Scaled</span>
-      </div>
-      <div class="results-stat-item">
-        <span class="results-stat-val">£10<span>m+</span></span>
-        <span class="results-stat-label">GMV Generated</span>
-      </div>
-      <div class="results-stat-item">
-        <span class="results-stat-val">35<span>k+</span></span>
-        <span class="results-stat-label">Affiliates Managed</span>
-      </div>
-      <div class="results-stat-item">
-        <span class="results-stat-val">250<span>m+</span></span>
-        <span class="results-stat-label">Views Generated</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- RESULTS GRID -->
-  <section class="results-section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Case Studies</span>
-        <h2 class="section-title">The Work</h2>
-        <p class="section-sub">Brands at every stage — launching from zero, breaking through ceilings, scaling to £100k+ months.</p>
-      </div>
-
-      <div class="results-grid">
-
-        <!-- EMF Publishing — featured -->
-        <a href="/case-study-emf.html" class="result-card result-card--featured" style="text-decoration:none;">
-          <div class="result-card-image">
-            <img src="screenshot-99dates-tiktok-2.jpg" alt="EMF Publishing TikTok profile"  loading="lazy" />
-          </div>
-          <div class="result-card-body">
-            <span class="result-card-category">Books &amp; Gifting &mdash; Featured</span>
-            <h2 class="result-card-brand">EMF Publishing</h2>
-            <p class="result-card-desc">Zero to £200,000 in a single month within five months. Reached #1 in the Books category on TikTok Shop UK, powered by a 700+ creator affiliate programme and five weekly live shopping shows.</p>
-            <div class="result-card-stats">
-              <div class="result-stat">
-                <span class="result-stat-val">£200k</span>
-                <span class="result-stat-label">Peak month</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">700+</span>
-                <span class="result-stat-label">Affiliates</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">62k</span>
-                <span class="result-stat-label">Units sold</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">#1</span>
-                <span class="result-stat-label">Books on TikTok Shop UK</span>
-              </div>
-            </div>
-            <span class="result-card-link">Read full case study &rarr;</span>
-          </div>
-        </a>
-
-        <!-- Fuzz Off -->
-        <a href="/case-study-fuzzoff.html" class="result-card" style="text-decoration:none;">
-          <div class="result-card-image">
-            <img src="screenshot-fuzzoff.jpg" alt="Fuzz Off creator content"  loading="lazy" />
-          </div>
-          <div class="result-card-body">
-            <span class="result-card-category">Beauty &amp; Personal Care</span>
-            <h3 class="result-card-brand">Fuzz Off</h3>
-            <p class="result-card-desc">Hair removal spray and dermaplaner. Affiliate-led before-and-after content built the category, then paid amplification scaled the winners. 400% revenue growth in 60 days.</p>
-            <div class="result-card-stats">
-              <div class="result-stat">
-                <span class="result-stat-val">£2k</span>
-                <span class="result-stat-label">Month 1</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">£20k</span>
-                <span class="result-stat-label">Day 60</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">400%</span>
-                <span class="result-stat-label">GMV growth</span>
-              </div>
-            </div>
-            <span class="result-card-link">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <!-- Petibo Pet -->
-        <a href="/case-study-petibo.html" class="result-card" style="text-decoration:none;">
-          <div class="result-card-image">
-            <img src="screenshot-petibo.jpg" alt="Petibo Pet TikTok content"  loading="lazy" />
-          </div>
-          <div class="result-card-body">
-            <span class="result-card-category">Pet &amp; Home</span>
-            <h3 class="result-card-brand">Petibo Pet</h3>
-            <p class="result-card-desc">Full TikTok Shop management from zero. Shop setup, affiliate recruitment, creator brief strategy, and ongoing management. £50,000 in a single month within 90 days of launch.</p>
-            <div class="result-card-stats">
-              <div class="result-stat">
-                <span class="result-stat-val">£50k</span>
-                <span class="result-stat-label">Peak month</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">90</span>
-                <span class="result-stat-label">Days to get there</span>
-              </div>
-            </div>
-            <span class="result-card-link">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <!-- My Candy Shop -->
-        <a href="/case-study-my-candy-shop.html" class="result-card" style="text-decoration:none;">
-          <div class="result-card-image" style="background: #FFF7ED; display:flex; align-items:center; justify-content:center; min-height:180px;">
-            <span style="font-size:28px; font-weight:800; color:#EA580C; letter-spacing:-0.03em; padding:20px; text-align:center; line-height:1.2;">My Candy<br>Shop</span>
-          </div>
-          <div class="result-card-body">
-            <span class="result-card-category">FMCG &amp; Confectionery</span>
-            <h3 class="result-card-brand">My Candy Shop</h3>
-            <p class="result-card-desc">Doubled monthly GMV in 30 days. Affiliate strategy, optimised product listings, and creator briefs built around impulse-buy psychology. £10k to £20k in a single month.</p>
-            <div class="result-card-stats">
-              <div class="result-stat">
-                <span class="result-stat-val">£10k</span>
-                <span class="result-stat-label">Start</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">£20k</span>
-                <span class="result-stat-label">30 days later</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">100%</span>
-                <span class="result-stat-label">Growth</span>
-              </div>
-            </div>
-            <span class="result-card-link">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <!-- Nesti Shop -->
-        <a href="/case-study-nesti.html" class="result-card" style="text-decoration:none;">
-          <div class="result-card-image" style="background: var(--bg-2); display:flex; align-items:center; justify-content:center; min-height:180px;">
-            <img src="logo-nesti.jpg" alt="Nesti Shop" style="width:140px; height:auto; object-fit:contain; padding:20px;"  loading="lazy" />
-          </div>
-          <div class="result-card-body">
-            <span class="result-card-category">FMCG</span>
-            <h3 class="result-card-brand">Nesti Shop</h3>
-            <p class="result-card-desc">£10k profit generated in the first 30 days. Creator-led strategy drove demand so effectively the brand sold out their entire stock within 45 days of going live on TikTok Shop.</p>
-            <div class="result-card-stats">
-              <div class="result-stat">
-                <span class="result-stat-val">£10k</span>
-                <span class="result-stat-label">Profit, month 1</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">45</span>
-                <span class="result-stat-label">Days to sell out</span>
-              </div>
-            </div>
-            <span class="result-card-link">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <!-- Doughnotts -->
-        <a href="/case-study-doughnotts.html" class="result-card" style="text-decoration:none;">
-          <div class="result-card-image" style="background: var(--bg-2); display:flex; align-items:center; justify-content:center; min-height:180px;">
-            <img src="logo-doughnotts-brand.jpg" alt="Doughnotts" style="width:160px; height:auto; object-fit:contain; padding:20px;"  loading="lazy" />
-          </div>
-          <div class="result-card-body">
-            <span class="result-card-category">Food &amp; FMCG</span>
-            <h3 class="result-card-brand">Doughnotts</h3>
-            <p class="result-card-desc">500 creators recruited and onboarded in 60 days for a food brand with zero prior TikTok Shop presence. Full outreach system, creator briefs, and content calendar built from scratch.</p>
-            <div class="result-card-stats">
-              <div class="result-stat">
-                <span class="result-stat-val">500</span>
-                <span class="result-stat-label">Affiliates recruited</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">60</span>
-                <span class="result-stat-label">Days</span>
-              </div>
-            </div>
-            <span class="result-card-link">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <!-- Exploded Sweets -->
-        <a href="/case-study-exploded-sweets.html" class="result-card" style="text-decoration:none;">
-          <div class="result-card-image">
-            <img src="screenshot-explodedsweets.jpg" alt="Exploded Sweets TikTok content"  loading="lazy" />
-          </div>
-          <div class="result-card-body">
-            <span class="result-card-category">Food &amp; Confectionery</span>
-            <h3 class="result-card-brand">Exploded Sweets</h3>
-            <p class="result-card-desc">Novelty confectionery brand with zero TikTok Shop presence. We built the affiliate strategy, creator briefs, and content framework from scratch — turning a visually compelling product into a category player.</p>
-            <div class="result-card-stats">
-              <div class="result-stat">
-                <span class="result-stat-val">0</span>
-                <span class="result-stat-label">Starting point</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">Full</span>
-                <span class="result-stat-label">Creator network built</span>
-              </div>
-            </div>
-            <span class="result-card-link">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <!-- Perfume Shark -->
-        <a href="/case-study-perfume-shark.html" class="result-card" style="text-decoration:none;">
-          <div class="result-card-image" style="background:#F5F3FF;display:flex;align-items:center;justify-content:center;min-height:180px;">
-            <span style="font-size:28px;font-weight:800;color:#7C3AED;letter-spacing:-0.03em;padding:20px;text-align:center;line-height:1.2;">Perfume<br>Shark</span>
-          </div>
-          <div class="result-card-body">
-            <span class="result-card-category">Fragrance</span>
-            <h3 class="result-card-brand">Perfume Shark</h3>
-            <p class="result-card-desc">From £1,000 to £40,000 in 60 days. Rapid affiliate scaling and creator-led content turned a new fragrance brand into a consistent £40k/month performer on TikTok Shop UK.</p>
-            <div class="result-card-stats">
-              <div class="result-stat">
-                <span class="result-stat-val">£1k</span>
-                <span class="result-stat-label">Month 1</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">£40k</span>
-                <span class="result-stat-label">Day 60</span>
-              </div>
-              <div class="result-stat">
-                <span class="result-stat-val">40×</span>
-                <span class="result-stat-label">GMV growth</span>
-              </div>
-            </div>
-            <span class="result-card-link">Read case study &rarr;</span>
-          </div>
-        </a>
-
-      </div>
-    </div>
+  <section class="closer">
+    <p class="eyebrow">Your Brand Next</p>
+    <h2 class="rise">Ready to Add Your Brand<br>to This List?</h2>
+    <p>Book a free audit. We'll tell you exactly what's possible for your brand on TikTok Shop.</p>
+    <a class="btn big" href="/contact.html">Book a Free Audit &rarr;</a>
   </section>
+</main>
 
-  <!-- CTA -->
-  <section class="cta-section">
-    <div class="container">
-      <div class="cta-inner">
-        <span class="section-tag">Your Brand Next</span>
-        <h2 class="cta-title">Ready to Add Your Brand<br>to This List?</h2>
-        <p class="cta-sub">Book a free audit. We'll tell you exactly what's possible for your brand on TikTok Shop.</p>
-        <div class="cta-actions">
-          <a href="/contact.html" class="btn btn-primary btn-lg">Book a Free Audit &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="tockit-logo-new.png" alt="Tockit" class="footer-logo-img"  loading="lazy" />
-          <p class="footer-tagline">TikTok Shop growth. No nonsense.</p>
-          <div class="footer-social">
-            <a href="https://www.instagram.com/tockit" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.tiktok.com/@tockit" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.03-.08z"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="footer-links">
-          <div class="footer-col">
-            <h4>Services</h4>
-            <a href="/affiliate-management.html">Affiliate Management</a>
-            <a href="/shop-optimisation.html">Shop Optimisation</a>
-            <a href="/tiktok-content.html">Content Strategy</a>
-            <a href="/paid-media.html">Paid Media</a>
-            <a href="/live-management.html">Live Management</a>
-          </div>
-          <div class="footer-col">
-            <h4>Company</h4>
-            <a href="/">Home</a>
-            <a href="/results.html">Case Studies</a>
-            <a href="/#faq">FAQ</a>
-            <a href="/contact.html">Book a Free Audit</a>
-          </div>
-          <div class="footer-col">
-            <h4>Legal</h4>
-            <a href="/privacy-policy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms &amp; Conditions</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Tockit Limited. All rights reserved.</p>
-        <p>UK TikTok Shop Growth Agency</p>
-      </div>
-    </div>
-  </footer>
-
-  <div class="cookie-notice" id="cookieNotice">
-    <p>We use cookies to improve your experience. By continuing to use this site, you agree to our use of cookies.</p>
-    <div class="cookie-actions">
-      <button class="btn btn-primary" id="cookieAccept" style="padding:8px 20px;font-size:13px;min-height:36px;">Accept</button>
-      <a href="#" class="cookie-dismiss">Dismiss</a>
-    </div>
-  </div>
-
-  <button class="scroll-top" id="scrollTop" aria-label="Back to top">↑</button>
-
-  <script src="gsap.min.js" defer></script>
-  <script src="ScrollTrigger.min.js" defer></script>
-  <script src="script.js" defer></script>
-
-  <div class="sticky-mobile-cta" id="stickyMobileCta">
-    <a href="/contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Book a Free Audit</a>
-  </div>
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

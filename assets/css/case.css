@@ -1,0 +1,24 @@
+/* Case study pages only; everything else comes from theme.css */
+.case-hero .textlink{display:inline-block;margin-bottom:2rem}
+.case-hero h1 span{display:block;color:var(--blue)}
+.case-media{margin:3.5rem auto 0;max-width:64rem}
+.case-media.tall{max-width:36rem}
+.case-media.logo-art{max-width:24rem}
+.case-name{display:grid;place-items:center;min-height:clamp(14rem,32vw,24rem);padding:2rem;font-size:clamp(2.5rem,6vw,5rem);font-weight:600;letter-spacing:-.028em;line-height:1.1;text-align:center}
+.shot.case-name{aspect-ratio:4/3.4;min-height:0;font-size:clamp(2rem,3vw,2.75rem)}
+.ink-fill{background:var(--ink);color:#fff}
+.section.case-stats{margin-top:var(--gap);padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem)}
+.case-stats .stats dd{font-size:clamp(2rem,3.4vw,3.25rem)}
+.case-copy{margin-inline:auto}
+.case-copy h2:first-child{margin-top:0}
+.case-copy .tile{font-weight:600;margin-block:2rem}
+.case-videos>h2{text-align:center}
+.case-videos .clip video{background:#000}
+.case-related{grid-template-columns:repeat(3,1fr)}
+.case-related .card>span:not(.shot){color:var(--mute);margin-top:.5rem}
+.case-related .card>.shot+span:not(.shot){margin-top:1.25rem}
+.case-related .card strong{margin-top:.25rem;font-size:clamp(1.4rem,2vw,1.9rem)}
+.case-related .card>span.cta:not(.shot){color:var(--ink);margin-top:1rem;font-weight:500}
+.case-closer h2{font-size:clamp(2.5rem,6vw,5.5rem)}
+.case-closer .eyebrow{margin:0 auto 1.25rem}
+@media (max-width:860px){.case-related{grid-template-columns:1fr}}

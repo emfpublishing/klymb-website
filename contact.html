@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <meta name="theme-color" content="#2563EB" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#f3f5f4" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Tockit | Book a Free TikTok Shop Audit</title>
   <meta name="description" content="Get in touch with Tockit. We only take on a limited number of new clients each month. Fill out the form to see if you qualify." />
@@ -14,161 +14,6 @@
   <meta property="og:image" content="https://tockitagency.com/og-image.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    .contact-page {
-      min-height: 100vh;
-      padding-top: calc(var(--nav-h) + var(--banner-h) + 80px);
-      padding-bottom: 120px;
-      background: var(--bg);
-      position: relative;
-      overflow: hidden;
-    }
-    .contact-page::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      right: -100px;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%);
-      filter: blur(60px);
-      pointer-events: none;
-    }
-    .contact-wrap {
-      position: relative;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 28px;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 80px;
-      align-items: start;
-    }
-    .contact-left .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(37,99,235,0.07);
-      color: var(--accent);
-      border: 1px solid rgba(37,99,235,0.18);
-      border-radius: 100px;
-      padding: 5px 14px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-    .contact-left h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(40px, 5vw, 64px);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-      margin-bottom: 24px;
-      color: var(--text);
-    }
-    .contact-left h1 em { font-style: italic; color: var(--accent); }
-    .contact-left .contact-intro {
-      font-size: 17px;
-      color: var(--text-2);
-      line-height: 1.7;
-      margin-bottom: 32px;
-      max-width: 460px;
-    }
-    .contact-form-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 44px;
-      box-shadow: 0 24px 60px rgba(60,40,20,0.06);
-    }
-    .contact-form-card h2 {
-      font-family: var(--font-serif);
-      font-size: 28px;
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: 8px;
-      letter-spacing: -0.02em;
-    }
-    .contact-form-card .form-sub {
-      font-size: 15px;
-      color: var(--text-2);
-      margin-bottom: 32px;
-      line-height: 1.6;
-    }
-    .cform-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-    .cform-grid .full { grid-column: 1 / -1; }
-    .cform-group { display: flex; flex-direction: column; gap: 8px; }
-    .cform-group label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--text);
-    }
-    .cform-group input,
-    .cform-group select,
-    .cform-group textarea {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      padding: 13px 14px;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-      outline: none;
-      width: 100%;
-      min-height: 44px;
-    }
-    .cform-group input::placeholder,
-    .cform-group textarea::placeholder { color: var(--text-3); }
-    .cform-group select option { background: #fff; color: var(--text); }
-    .cform-group input:focus,
-    .cform-group select:focus,
-    .cform-group textarea:focus {
-      border-color: var(--accent);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.07);
-    }
-    .cform-group textarea { resize: vertical; min-height: 110px; }
-    .cform-submit {
-      width: 100%;
-      margin-top: 8px;
-      padding: 16px;
-      font-size: 15px;
-    }
-    .cform-success {
-      display: none;
-      background: rgba(22,163,74,0.06);
-      border: 1px solid rgba(22,163,74,0.2);
-      border-radius: var(--radius-sm);
-      color: #16a34a;
-      padding: 14px 18px;
-      font-size: 14px;
-      margin-top: 16px;
-      text-align: center;
-      font-weight: 500;
-    }
-    .cform-error { display: none; color: #dc2626; font-size: 12px; font-weight: 500; margin-top: 2px; }
-    .cform-failure { display: none; background: rgba(220,38,38,0.06); border: 1px solid rgba(220,38,38,0.2); border-radius: var(--radius-sm); color: #dc2626; padding: 14px 18px; font-size: 14px; margin-top: 16px; text-align: center; font-weight: 500; }
-    @media (max-width: 900px) {
-      .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
-      .contact-form-card { padding: 28px 20px; }
-      .cform-grid { grid-template-columns: 1fr; }
-      .cform-grid .full { grid-column: 1; }
-    }
-    @media (max-width: 480px) {
-      .contact-page { padding-top: calc(var(--nav-h) + 48px); padding-bottom: 80px; }
-      .contact-wrap { padding: 0 20px; }
-    }
-  </style>
-
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -189,211 +34,58 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/enquiry.css">
 </head>
 <body>
 
-  <div class="progress-bar" id="progressBar"></div>
+<main id="top">
+  <div class="enquiry" id="enquiry">
+    <h1>Book your free audit</h1>
+    <div class="q-progress"><progress max="4" value="1" aria-label="Progress"></progress><span aria-live="polite">Step 1 of 4</span></div>
+    <noscript><p class="q-small">Please email us at <a href="mailto:hello@tockitagency.com">hello@tockitagency.com</a>.</p></noscript>
+    <form novalidate>
+      <section class="q-screen" data-step="service">
+        <h2 tabindex="-1">What do you need help with?</h2>
+        <div class="q-cards" data-choices="service"></div>
+        <p class="q-small">We only take on a limited number of new clients each month.</p>
+      </section>
 
-  <div id="site-nav"></div>
-  <script src="nav.js?v=2" defer></script>
+      <section class="q-screen" data-step="timing" hidden>
+        <h2 tabindex="-1">How soon do you need it?</h2>
+        <div class="q-cards stack" data-choices="timing"></div>
+        <div class="q-actions"><button type="button" class="q-link" data-back>← Back</button></div>
+      </section>
 
-  <!-- CONTACT PAGE -->
-  <main class="contact-page">
-    <div class="contact-wrap">
-
-      <!-- LEFT: INFO -->
-      <div class="contact-left">
-        <span class="eyebrow">Get in touch</span>
-        <h1>Fill Out the Form to See If You Qualify</h1>
-        <p class="contact-intro">We only take on a limited number of new clients each month. Fill in the form and we'll get back to you within 24 hours with an honest answer on whether we think we can help.</p>
-
-      </div>
-
-      <!-- RIGHT: FORM -->
-      <div class="contact-form-card">
-        <h2>Book Your Free Audit</h2>
-        <p class="form-sub">Tell us about your brand and we'll map out exactly what's possible on TikTok Shop.</p>
-        <form class="cform-grid" id="contactPageForm" action="https://formspree.io/f/xpwzgvqk" method="POST" novalidate>
-          <div class="cform-group">
-            <label for="cp-first">First Name</label>
-            <input type="text" id="cp-first" name="first_name" placeholder="Jane" required aria-describedby="err-first" />
-            <span class="cform-error" id="err-first" role="alert"></span>
-          </div>
-          <div class="cform-group">
-            <label for="cp-last">Last Name</label>
-            <input type="text" id="cp-last" name="last_name" placeholder="Smith" required aria-describedby="err-last" />
-            <span class="cform-error" id="err-last" role="alert"></span>
-          </div>
-          <div class="cform-group">
-            <label for="cp-brand">Brand / Company</label>
-            <input type="text" id="cp-brand" name="brand" placeholder="Your Brand" required aria-describedby="err-brand" />
-            <span class="cform-error" id="err-brand" role="alert"></span>
-          </div>
-          <div class="cform-group">
-            <label for="cp-position">Your Role</label>
-            <input type="text" id="cp-position" name="position" placeholder="Founder / Marketing Manager" />
-          </div>
-          <div class="cform-group">
-            <label for="cp-email">Email Address</label>
-            <input type="email" id="cp-email" name="email" placeholder="you@yourbrand.com" required aria-describedby="err-email" />
-            <span class="cform-error" id="err-email" role="alert"></span>
-          </div>
-          <div class="cform-group">
-            <label for="cp-phone">Phone Number</label>
-            <input type="tel" id="cp-phone" name="phone" placeholder="+44 7700 000000" />
-          </div>
-          <div class="cform-group">
-            <label for="cp-revenue">Annual Turnover</label>
-            <select id="cp-revenue" name="annual_turnover">
-              <option value="">Select range</option>
-              <option>Under &pound;50k</option>
-              <option>&pound;50k &ndash; &pound;250k</option>
-              <option>&pound;250k &ndash; &pound;1m</option>
-              <option>&pound;1m &ndash; &pound;5m</option>
-              <option>&pound;5m+</option>
-            </select>
-          </div>
-          <div class="cform-group">
-            <label for="cp-tiktok">Already on TikTok Shop?</label>
-            <select id="cp-tiktok" name="on_tiktok_shop">
-              <option value="">Select</option>
-              <option>Yes, active</option>
-              <option>Yes, but not selling much</option>
-              <option>No, starting from scratch</option>
-            </select>
-          </div>
-          <div class="cform-group full">
-            <label for="cp-message">Tell us about your brand</label>
-            <textarea id="cp-message" name="message" placeholder="What do you sell? Where are you now? What are you trying to achieve on TikTok Shop?"></textarea>
-          </div>
-          <div class="full">
-            <button type="submit" id="cpSubmit" class="btn btn-primary cform-submit">Submit &rarr;</button>
-          </div>
-        </form>
-        <div class="cform-success" id="cpFormSuccess">Thanks! We'll be in touch within 24 hours.</div>
-        <div class="cform-failure" id="cpFormFailure" role="alert">Something went wrong. Please try again or email us directly.</div>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="tockit-logo-new.png" alt="Tockit" class="footer-logo-img" />
-          <p class="footer-tagline">TikTok Shop growth. No nonsense.</p>
-          <div class="footer-social">
-            <a href="https://www.instagram.com/tockit" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-            </a>
-            <a href="https://www.tiktok.com/@tockit" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.03-.08z"/></svg>
-            </a>
-          </div>
+      <section class="q-screen" data-step="note" hidden>
+        <h2 tabindex="-1">Anything we should know?</h2>
+        <label for="q-note">Your brand, what you sell, your website (optional)</label>
+        <textarea id="q-note" name="note" maxlength="600"></textarea>
+        <div class="q-actions">
+          <button type="button" class="btn" data-next>Next</button>
+          <div><button type="button" class="q-link" data-skip>Skip</button><button type="button" class="q-link" data-back>← Back</button></div>
         </div>
-        <div class="footer-links">
-          <div class="footer-col">
-            <h4>Services</h4>
-            <a href="/affiliate-management.html">Affiliate Management</a>
-            <a href="/shop-optimisation.html">Shop Optimisation</a>
-            <a href="/tiktok-content.html">Content Strategy</a>
-            <a href="/paid-media.html">Paid Media</a>
-            <a href="/live-management.html">Live Management</a>
-          </div>
-          <div class="footer-col">
-            <h4>Company</h4>
-            <a href="/#how-it-works">How It Works</a>
-            <a href="/#about">About</a>
-            <a href="/results.html">Case Studies</a>
-            <a href="/#faq">FAQ</a>
-            <a href="/contact.html">Contact</a>
-          </div>
-          <div class="footer-col">
-            <h4>Legal</h4>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Tockit. All rights reserved.</p>
-        <p>UK TikTok Shop Growth Agency</p>
-      </div>
-    </div>
-  </footer>
+      </section>
 
-  <script src="gsap.min.js" defer></script>
-  <script src="ScrollTrigger.min.js" defer></script>
-  <script src="script.js" defer></script>
-
-  <script>
-  const cpForm = document.getElementById('contactPageForm');
-  const cpSuccess = document.getElementById('cpFormSuccess');
-  const cpFailure = document.getElementById('cpFormFailure');
-  const cpSubmit = document.getElementById('cpSubmit');
-
-  function showErr(id, msg) {
-    const el = document.getElementById(id);
-    if (el) { el.textContent = msg; el.style.display = 'block'; }
-  }
-  function clearErr(id) {
-    const el = document.getElementById(id);
-    if (el) { el.textContent = ''; el.style.display = 'none'; }
-  }
-  function validateForm() {
-    let ok = true;
-    const first = document.getElementById('cp-first');
-    if (!first || !first.value.trim()) { showErr('err-first', 'Please enter your first name.'); ok = false; } else clearErr('err-first');
-    const last = document.getElementById('cp-last');
-    if (!last || !last.value.trim()) { showErr('err-last', 'Please enter your last name.'); ok = false; } else clearErr('err-last');
-    const brand = document.getElementById('cp-brand');
-    if (!brand || !brand.value.trim()) { showErr('err-brand', 'Please enter your brand or company name.'); ok = false; } else clearErr('err-brand');
-    const email = document.getElementById('cp-email');
-    if (!email || !email.value.trim()) { showErr('err-email', 'Please enter your email address.'); ok = false; }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { showErr('err-email', 'Please enter a valid email address.'); ok = false; }
-    else clearErr('err-email');
-    return ok;
-  }
-  if (cpForm) {
-    ['cp-first','cp-last','cp-brand','cp-email'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) el.addEventListener('blur', validateForm);
-    });
-    cpForm.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      if (!validateForm()) return;
-      cpSubmit.disabled = true;
-      cpSubmit.textContent = 'Sending\u2026';
-      cpFailure.style.display = 'none';
-      var data = new FormData(cpForm);
-      try {
-        var res = await fetch(cpForm.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
-        if (res.ok) {
-          cpForm.style.display = 'none';
-          cpSuccess.style.display = 'block';
-        } else { throw new Error('server'); }
-      } catch(err) {
-        cpSubmit.disabled = false;
-        cpSubmit.textContent = 'Submit \u2192';
-        cpFailure.style.display = 'block';
-      }
-    });
-  }
-  </script>
-
-  <div class="cookie-notice" id="cookieNotice">
-    <p>We use cookies to improve your experience. By continuing to use this site, you agree to our use of cookies.</p>
-    <div class="cookie-actions">
-      <button class="btn btn-primary" id="cookieAccept" style="padding:8px 20px;font-size:13px;min-height:36px;">Accept</button>
-      <a href="#" class="cookie-dismiss">Dismiss</a>
-    </div>
+      <section class="q-screen" data-step="contact" hidden>
+        <h2 tabindex="-1">Where should we send your reply?</h2>
+        <div class="q-field"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" aria-describedby="err-name"><span class="q-error" id="err-name" role="alert"></span></div>
+        <div class="q-field"><label for="q-mobile">Mobile</label><input id="q-mobile" name="mobile" type="tel" autocomplete="tel" aria-describedby="err-mobile"><span class="q-error" id="err-mobile" role="alert"></span></div>
+        <div class="q-field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" aria-describedby="err-email"><span class="q-error" id="err-email" role="alert"></span></div>
+        <div class="q-trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <div class="q-actions"><button type="submit" class="btn">Send</button><button type="button" class="q-link" data-back>← Back</button></div>
+        <p class="q-failure" role="alert" hidden>That didn't send. Please try again, or email <a data-email></a>.</p>
+        <p class="q-small">We only use these to reply. If you leave before sending, we may save them and still get in touch. <a href="/privacy-policy.html">Privacy policy</a></p>
+      </section>
+    </form>
+    <section class="q-screen" data-step="done" hidden>
+      <h2 class="q-thanks" tabindex="-1">Thanks, we'll be in touch.</h2>
+      <p class="q-small"><a href="/results.html">See our work while you wait</a></p>
+    </section>
   </div>
+</main>
 
-
-  <button class="scroll-top" id="scrollTop" aria-label="Back to top">&uarr;</button>
-
-  <div class="sticky-mobile-cta" id="stickyMobileCta">
-    <a href="/contact.html" class="btn btn-primary" style="width:100%;justify-content:center;">Book a Free Audit</a>
-  </div>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/enquiry.js" defer></script>
 </body>
 </html>
