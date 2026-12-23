@@ -255,5 +255,13 @@ footer{border-top:1px solid var(--line);padding:4rem var(--edge) 0;overflow:hidd
 @keyframes drop{from{opacity:0;translate:0 -.5rem}}
 @media (prefers-reduced-motion:reduce){.menu div,.nav.open nav{animation:none!important}}
 
-/* hold the header's space until site.js adds it, so the page does not jump */
-body:not(:has(.nav))::before{content:"";display:block;height:3.25rem}
+/* ---------- Questions ---------- */
+.faq{padding:var(--gap) var(--edge) 0;max-width:62rem;margin-inline:auto}
+.faq h2{margin-bottom:2rem;text-align:center}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;font-size:1.2rem;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--mute)}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{color:var(--mute);padding-bottom:1.25rem;max-width:44em}
+.faq p a{color:var(--ink);text-decoration:underline}

@@ -1,30 +1,4 @@
-// Shared header, footer and behaviour for every page. Load with <script src="/assets/js/site.js" defer></script>
-const services = `<a href="/affiliate-management.html">Affiliates</a><a href="/shop-optimisation.html">Shop management</a><a href="/tiktok-content.html">Content</a><a href="/paid-media.html">Paid ads</a><a href="/live-management.html">Live</a>`;
-
-document.body.insertAdjacentHTML('afterbegin', `
-<header class="nav">
-  <a href="/" class="logo"><img src="/assets/img/logo.svg" alt="Tockit" width="85" height="28"></a>
-  <nav aria-label="Main" id="mainNav">
-    <a href="/results.html">Work</a>
-    <details class="menu"><summary>Services</summary><div>${services}</div></details>
-    <a href="/#how">How it works</a>
-    <a href="/contact.html">Contact</a>
-  </nav>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><span></span><span></span></button>
-  <a class="btn" href="/contact.html">Book a free audit</a>
-</header>`);
-
-document.body.insertAdjacentHTML('beforeend', `
-<footer>
-  <div class="cols">
-    <p class="say">TikTok Shop growth.<br>No nonsense.</p>
-    <p>${services}</p>
-    <p><a href="/results.html">Case studies</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a></p>
-  </div>
-  <p class="legal"><span>© 2026 Tockit Limited. All rights reserved.</span><span>Registered in England &amp; Wales</span><span>UK TikTok Shop Growth Agency</span></p>
-  <p class="giant" aria-hidden="true"><img src="/assets/img/logo.svg" alt="" width="1285" height="425" loading="lazy"></p>
-</footer>`);
-
+// Behaviour for every page. The header and footer markup is in tools/ (see tools/stamp.py).
 const header = document.querySelector('.nav');
 const burger = header.querySelector('.burger');
 const menu = header.querySelector('.menu');
