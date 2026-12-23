@@ -4,6 +4,7 @@ const CONFIG = {
   replyBy: 'within 24 hours',
   email: 'hello@tockitagency.com',
   maxPerHour: 3,
+  timeoutMs: 15000,
 };
 
 // Choice screens. Each tap moves on. `id` is the label used in the summary and in analytics.
@@ -134,7 +135,7 @@ if (root) {
     data.append('status', status);
     data.append('summary', summary);
     if (!checks.email(state.email || '')) data.append('email', state.email.trim()); // sets reply-to
-    return fetch(CONFIG.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' }, keepalive: true })
+    return fetch(CONFIG.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' }, keepalive: true, signal: AbortSignal.timeout?.(CONFIG.timeoutMs) })
       .then((res) => { if (!res.ok) throw new Error(`Send failed: ${res.status}`); });
   };
 
