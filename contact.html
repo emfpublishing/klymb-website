@@ -69,9 +69,9 @@
 
       <section class="q-screen" data-step="contact" hidden>
         <h2 tabindex="-1">Where should we send your reply?</h2>
-        <div class="q-field"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" aria-describedby="err-name"><span class="q-error" id="err-name" role="alert"></span></div>
-        <div class="q-field"><label for="q-mobile">Mobile</label><input id="q-mobile" name="mobile" type="tel" autocomplete="tel" aria-describedby="err-mobile"><span class="q-error" id="err-mobile" role="alert"></span></div>
-        <div class="q-field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" aria-describedby="err-email"><span class="q-error" id="err-email" role="alert"></span></div>
+        <div class="q-field"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" maxlength="100" aria-describedby="err-name"><span class="q-error" id="err-name" role="alert"></span></div>
+        <div class="q-field"><label for="q-mobile">Mobile</label><input id="q-mobile" name="mobile" type="tel" maxlength="20" autocomplete="tel" aria-describedby="err-mobile"><span class="q-error" id="err-mobile" role="alert"></span></div>
+        <div class="q-field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" maxlength="254" autocomplete="email" aria-describedby="err-email"><span class="q-error" id="err-email" role="alert"></span></div>
         <div class="q-trap" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <div class="q-actions"><button type="submit" class="btn">Send</button><button type="button" class="q-link" data-back>← Back</button></div>
         <p class="q-failure" role="alert" hidden>That didn't send. Please try again, or email <a data-email></a>.</p>
