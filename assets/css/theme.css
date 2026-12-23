@@ -61,7 +61,7 @@ h2{font-size:clamp(2.5rem,6.5vw,6rem)}
 .statement em{font-style:normal;color:var(--lemon)}
 .numbers dl{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:clamp(3rem,7vw,6rem)}
 .numbers dl div{display:flex;flex-direction:column-reverse;border-top:1px solid #2c3a4b;padding-top:1.25rem}
-.numbers dd{font-size:clamp(3rem,7vw,6.5rem);letter-spacing:-.028em;line-height:1;font-variant-numeric:tabular-nums}
+.numbers dd{font-size:clamp(min(3rem,12vw),7vw,6.5rem);letter-spacing:-.028em;line-height:1;font-variant-numeric:tabular-nums}
 .numbers dt{color:#9fb0bf;margin-top:.5rem}
 .brands{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem 1.5rem;margin-top:5rem;align-items:center;justify-items:center}
 .brands li{display:flex;align-items:center;min-height:4.5rem;color:#fff;font-weight:700;font-size:1.2rem;letter-spacing:-.015em;text-align:center}
