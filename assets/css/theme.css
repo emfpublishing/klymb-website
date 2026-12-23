@@ -1,3 +1,5 @@
+/* width and height attributes reserve space; CSS still controls the size */
+:where(img){height:auto}
 :root{
   --paper:#f3f5f4;--ink:#14202e;--mute:#5e7284;--line:#e2eaf0;--blue:#3d6c8f;
   --pink:#a8c6de;--coral:#7fa9c9;--lilac:#e2eaf0;--lemon:#a8c6de;
@@ -252,3 +254,6 @@ footer{border-top:1px solid var(--line);padding:4rem var(--edge) 0;overflow:hidd
 }
 @keyframes drop{from{opacity:0;translate:0 -.5rem}}
 @media (prefers-reduced-motion:reduce){.menu div,.nav.open nav{animation:none!important}}
+
+/* hold the header's space until site.js adds it, so the page does not jump */
+body:not(:has(.nav))::before{content:"";display:block;height:3.25rem}
