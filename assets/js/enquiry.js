@@ -1,6 +1,6 @@
 // Step-by-step enquiry flow on contact.html. To change questions or settings, edit the two blocks below.
 const CONFIG = {
-  endpoint: '/api/enquiry',
+  endpoint: 'https://formspree.io/f/xpwzgvqk', // Formspree stores each enquiry and emails it on
   replyBy: 'within 24 hours',
   email: 'hello@tockitagency.com',
   maxPerHour: 3,
@@ -119,31 +119,22 @@ if (root) {
     catch (e) { console.warn('Could not read send history', e); return []; }
   };
 
-  const post = async () => {
-    const response = await fetch(CONFIG.endpoint, {
-      method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        service: state.service || '',
-        timing: state.timing || '',
-        note: state.note || '',
-        name: state.name || '',
-        mobile: state.mobile || '',
-        email: state.email || '',
-        _gotcha: form.elements._gotcha.value,
-      }),
-      keepalive: true,
-      signal: AbortSignal.timeout?.(CONFIG.timeoutMs),
-    });
-    let result;
-    try {
-      result = await response.json();
-    } catch {
-      throw new Error(`Send failed: ${response.status}`);
-    }
-    if (!response.ok || !result.ok) throw new Error(result.error || `Send failed: ${response.status}`);
+  const post = () => {
+    const summary = [
+      `Needs: ${state.service || 'not answered'}`,
+      `When: ${state.timing || 'not answered'}`,
+      `Notes: ${state.note?.trim() || 'none'}`,
+      `Name: ${state.name?.trim() || 'not given'}`,
+      `Mobile: ${state.mobile?.trim() || 'not given'}`,
+      `Email: ${state.email?.trim() || 'not given'}`,
+    ].join('\n');
+    const data = new FormData();
+    data.append('_subject', `New enquiry: ${state.service || 'general'}, ${state.timing || 'timing not given'}`);
+    data.append('summary', summary);
+    if (!checks.email(state.email || '')) data.append('email', state.email.trim()); // sets reply-to
+    return fetch(CONFIG.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' }, keepalive: true, signal: AbortSignal.timeout?.(CONFIG.timeoutMs) })
+      .then((res) => { if (!res.ok) throw new Error(`Send failed: ${res.status}`); });
   };
-
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
