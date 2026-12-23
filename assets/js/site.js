@@ -10,7 +10,7 @@ document.body.insertAdjacentHTML('afterbegin', `
     <a href="/#how">How it works</a>
     <a href="/contact.html">Contact</a>
   </nav>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><span></span><span></span></button>
   <a class="btn" href="/contact.html">Book a free audit</a>
 </header>`);
 
@@ -21,7 +21,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <p>${services}</p>
     <p><a href="/results.html">Case studies</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a></p>
   </div>
-  <p class="legal"><span>© 2026 Tockit Limited. All rights reserved.</span><span>Registered in England &amp; Wales</span><span>UK TikTok Shop Growth Agency</span><a href="https://www.instagram.com/tockit" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@tockit" target="_blank" rel="noopener">TikTok</a></p>
+  <p class="legal"><span>© 2026 Tockit Limited. All rights reserved.</span><span>Registered in England &amp; Wales</span><span>UK TikTok Shop Growth Agency</span></p>
   <p class="giant" aria-hidden="true"><img src="/assets/img/logo.svg" alt="" width="1285" height="425" loading="lazy"></p>
 </footer>`);
 
