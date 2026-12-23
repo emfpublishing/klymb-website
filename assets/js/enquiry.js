@@ -121,6 +121,14 @@ if (root) {
     catch (e) { console.warn('Could not read send history', e); return []; }
   };
 
+  // Also tell the owner's AI agent (api/enquiry.js). Formspree is the record, so a failure here never blocks the visitor.
+  const alertAgent = (status) => {
+    const { service, timing, note, name, mobile, email } = state;
+    fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status, service, timing, note, name, mobile, email }), keepalive: true })
+      .then((res) => { if (!res.ok) console.warn(`Agent alert failed: ${res.status}`); })
+      .catch((e) => console.warn('Agent alert failed', e));
+  };
+
   const post = (status) => {
     const summary = [
       `Needs: ${state.service || 'not answered'}`,
@@ -135,6 +143,7 @@ if (root) {
     data.append('status', status);
     data.append('summary', summary);
     if (!checks.email(state.email || '')) data.append('email', state.email.trim()); // sets reply-to
+    alertAgent(status);
     return fetch(CONFIG.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' }, keepalive: true, signal: AbortSignal.timeout?.(CONFIG.timeoutMs) })
       .then((res) => { if (!res.ok) throw new Error(`Send failed: ${res.status}`); });
   };
