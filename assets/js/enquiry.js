@@ -31,6 +31,7 @@ if (root) {
   const form = root.querySelector('form');
   const bar = root.querySelector('.q-progress');
   const failure = root.querySelector('.q-failure');
+  const limit = root.querySelector('.q-limit');
   const submit = form.querySelector('[type=submit]');
   const seen = new Set();
   let state = {};
@@ -153,7 +154,8 @@ if (root) {
     if (invalid.length) return form.elements[invalid[0]].focus();
     failure.hidden = true;
     const history = recentSends();
-    if (history.length >= CONFIG.maxPerHour) { failure.hidden = false; return; }
+    limit.hidden = history.length < CONFIG.maxPerHour;
+    if (!limit.hidden) return;
     submit.disabled = true;
     submit.textContent = 'Sending…';
     try {
