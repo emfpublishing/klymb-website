@@ -225,3 +225,6 @@ footer{border-top:1px solid var(--line);padding:4rem var(--edge) 0;overflow:hidd
 .result:hover em{color:#fff}
 .result:hover span,.result:hover small{color:#9fb0bf}
 @media (max-width:700px){.results{grid-template-columns:1fr}}
+
+/* Narrow phones: let a word and its headline picture wrap */
+@media (max-width:360px){.page-hero .keep{white-space:normal}}
