@@ -228,3 +228,11 @@ footer{border-top:1px solid var(--line);padding:4rem var(--edge) 0;overflow:hidd
 
 /* Narrow phones: let a word and its headline picture wrap */
 @media (max-width:360px){.page-hero .keep{white-space:normal}}
+
+/* Narrowest phones: keep logo, Menu and the main button on one row */
+@media (max-width:374px){
+  .nav{gap:.5rem;padding-inline:.75rem}
+  .logo img{height:1.4rem}
+  .burger{padding:.5rem .25rem}
+  .nav .btn{padding:.55rem .75rem;font-size:.85rem}
+}
